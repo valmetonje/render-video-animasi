@@ -1,0 +1,53 @@
+[
+ {
+  "text": "Bensinnya habis, Bu! Tangkinya bocor, netes terus dari tadi!",
+  "file": "episodes/motormogok/suara/line3.mp3",
+  "words": [
+   {
+    "text": "Bensinnya",
+    "offset": 0.1,
+    "duration": 0.5375
+   },
+   {
+    "text": "habis",
+    "offset": 0.6375,
+    "duration": 0.55
+   },
+   {
+    "text": "Bu",
+    "offset": 1.375,
+    "duration": 0.4
+   },
+   {
+    "text": "Tangkinya",
+    "offset": 2.6125,
+    "duration": 0.4
+   },
+   {
+    "text": "bocor",
+    "offset": 3.0125,
+    "duration": 0.55
+   },
+   {
+    "text": "netes",
+    "offset": 3.8125,
+    "duration": 0.3
+   },
+   {
+    "text": "terus",
+    "offset": 4.1125,
+    "duration": 0.225
+   },
+   {
+    "text": "dari",
+    "offset": 4.3375,
+    "duration": 0.15
+   },
+   {
+    "text": "tadi",
+    "offset": 4.4875,
+    "duration": 0.4625
+   }
+  ]
+ }
+]
