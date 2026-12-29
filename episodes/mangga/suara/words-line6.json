@@ -1,0 +1,53 @@
+[
+ {
+  "text": "Nama baik itu dijaga, bukan diinjak. Tapi saya maafkan.",
+  "file": "episodes/mangga/suara/line6.mp3",
+  "words": [
+   {
+    "text": "Nama",
+    "offset": 0.1,
+    "duration": 0.4125
+   },
+   {
+    "text": "baik",
+    "offset": 0.5125,
+    "duration": 0.3375
+   },
+   {
+    "text": "itu",
+    "offset": 0.85,
+    "duration": 0.3375
+   },
+   {
+    "text": "dijaga",
+    "offset": 1.1875,
+    "duration": 0.8125
+   },
+   {
+    "text": "bukan",
+    "offset": 2.3,
+    "duration": 0.45
+   },
+   {
+    "text": "diinjak",
+    "offset": 2.75,
+    "duration": 0.6125
+   },
+   {
+    "text": "Tapi",
+    "offset": 4.2,
+    "duration": 0.425
+   },
+   {
+    "text": "saya",
+    "offset": 4.625,
+    "duration": 0.4125
+   },
+   {
+    "text": "maafkan",
+    "offset": 5.0375,
+    "duration": 0.8375
+   }
+  ]
+ }
+]
