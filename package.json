@@ -1,0 +1,1 @@
+{"dependencies":{"@napi-rs/canvas":"^1.2.1","esbuild":"^0.28.2"},"name":"render-lomba-5-komputer","private":true,"scripts":{"gabung":"bash gabung-mp4.sh","render-shard":"node render-shard.mjs"},"type":"module"}
