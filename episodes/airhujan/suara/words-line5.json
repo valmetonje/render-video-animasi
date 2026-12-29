@@ -1,0 +1,53 @@
+[
+ {
+  "text": "Buat cuci piring dan siram tanaman, hemat air sumur!",
+  "file": "episodes/airhujan/suara/line5.mp3",
+  "words": [
+   {
+    "text": "Buat",
+    "offset": 0.0995,
+    "duration": 0.257333
+   },
+   {
+    "text": "cuci",
+    "offset": 0.356875,
+    "duration": 0.208333
+   },
+   {
+    "text": "piring",
+    "offset": 0.565208,
+    "duration": 0.330875
+   },
+   {
+    "text": "dan",
+    "offset": 0.896083,
+    "duration": 0.147041
+   },
+   {
+    "text": "siram",
+    "offset": 1.043125,
+    "duration": 0.257333
+   },
+   {
+    "text": "tanaman",
+    "offset": 1.3005,
+    "duration": 0.576
+   },
+   {
+    "text": "hemat",
+    "offset": 2.109333,
+    "duration": 0.294083
+   },
+   {
+    "text": "air",
+    "offset": 2.403416,
+    "duration": 0.196083
+   },
+   {
+    "text": "sumur",
+    "offset": 2.5995,
+    "duration": 0.514708
+   }
+  ]
+ }
+]
