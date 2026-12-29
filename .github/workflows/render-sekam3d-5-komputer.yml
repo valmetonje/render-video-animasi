@@ -1,0 +1,150 @@
+name: Render Sekam3D — 5 Komputer Paralel
+
+# Episode "Masak Mi Pakai Sekam Padi" 3D patokan baru
+# 50 detik, 30 fps, 1.500 frame, 720x1280.
+# 5 komputer paralel, tiap komputer 300 frame:
+#   shard 0: frame 0-299      shard 3: frame 900-1199
+#   shard 1: frame 300-599    shard 4: frame 1200-1499
+#   shard 2: frame 600-899
+# Tiap komputer meng-encode segmen MP4 (crf 15) agar artifact kecil,
+# lalu job gabung meng-concat 5 segmen + audio jadi final 50,000 detik.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Komputer ${{ matrix.shard }} (frame ${{ matrix.shard }}x300)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      # TANPA cache npm: cache pernah gagal; install bersih tiap run.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependensi episode sekam3d
+        working-directory: episodes/sekam3d
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium Playwright + dependensi sistem
+        working-directory: episodes/sekam3d
+        run: npx playwright install --with-deps chromium
+
+      - name: Pastikan ffmpeg ada (untuk encode segmen)
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Build episode (vite singlefile)
+        working-directory: episodes/sekam3d
+        run: npm run build
+
+      - name: Render 300 frame jalur ini (720x1280, 30 fps)
+        working-directory: episodes/sekam3d
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          START=$((SHARD * 300))
+          END=$((START + 300))
+          echo "Shard $SHARD: frame $START sampai $((END - 1)) (end eksklusif $END)"
+          node render-range.mjs --range=$START,$END
+          JUMLAH=$(ls out/frames/frame-*.jpg | wc -l)
+          echo "Frame ter-render: $JUMLAH"
+          test "$JUMLAH" -eq 300
+
+      - name: Encode segmen MP4 jalur ini (crf 15)
+        working-directory: episodes/sekam3d
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          START=$((SHARD * 300))
+          ffmpeg -y -v error -framerate 30 -start_number "$START" \
+            -i out/frames/frame-%05d.jpg -frames:v 300 \
+            -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p \
+            -r 30 -g 30 -video_track_timescale 30000 \
+            "segmen-$SHARD.mp4"
+          ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames,width,height,r_frame_rate \
+            -show_entries format=duration -of default=noprint_wrappers=1 \
+            "segmen-$SHARD.mp4"
+          ls -lh "segmen-$SHARD.mp4"
+
+      - name: Upload segmen jalur ini
+        uses: actions/upload-artifact@v4
+        with:
+          name: segmen-${{ matrix.shard }}
+          path: episodes/sekam3d/segmen-${{ matrix.shard }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  gabung:
+    name: Gabung 5 segmen + audio jadi MP4 final
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download 5 segmen
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segmen-*
+          path: segmen
+          merge-multiple: true
+
+      - name: Pastikan ffmpeg ada
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Concat 5 segmen (urutan 0-4, tanpa encode ulang)
+        run: |
+          ls -lh segmen/
+          for i in 0 1 2 3 4; do
+            test -f "segmen/segmen-$i.mp4" || { echo "HILANG: segmen/segmen-$i.mp4"; exit 1; }
+            echo "file '$PWD/segmen/segmen-$i.mp4'" >> daftar-segmen.txt
+          done
+          mkdir -p out
+          ffmpeg -y -v error -f concat -safe 0 -i daftar-segmen.txt \
+            -c copy out/video-gabung.mp4
+          ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames,width,height,r_frame_rate \
+            -show_entries format=duration -of default=noprint_wrappers=1 \
+            out/video-gabung.mp4
+
+      # buat-audio.sh membaca episodes/sekam3d/suara/ + timing lines.json,
+      # menulis out/audio.wav + out/audio.mp3 tepat 50,000 detik di root repo.
+      - name: Buat audio dialog + SFX (musik nol, tanpa echo)
+        run: bash episodes/sekam3d/buat-audio.sh
+
+      - name: Mux final 50,000 detik
+        run: |
+          ffmpeg -y -v error -i out/video-gabung.mp4 -i out/audio.wav \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+            -t 50 -movflags +faststart out/sekam3d-final.mp4
+          echo "=== ffprobe final ==="
+          ffprobe -v error -count_frames \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 \
+            out/sekam3d-final.mp4
+          DURASI=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/sekam3d-final.mp4)
+          echo "Durasi final: $DURASI detik (target 50.000)"
+          awk -v d="$DURASI" 'BEGIN { if (d < 49.95 || d > 50.05) { print "DURASI SALAH"; exit 1 } }'
+          ls -lh out/sekam3d-final.mp4
+
+      - name: Upload MP4 final + caption
+        uses: actions/upload-artifact@v4
+        with:
+          name: sekam3d-mp4
+          path: |
+            out/sekam3d-final.mp4
+            episodes/sekam3d/caption-upload.txt
+          if-no-files-found: error
+          retention-days: 7
