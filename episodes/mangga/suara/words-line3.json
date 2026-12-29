@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Saya... saya tidak bisa membuktikannya.",
+  "file": "episodes/mangga/suara/line3.mp3",
+  "words": [
+   {
+    "text": "Saya",
+    "offset": 0.1,
+    "duration": 0.55
+   },
+   {
+    "text": "saya",
+    "offset": 0.8625,
+    "duration": 0.3125
+   },
+   {
+    "text": "tidak",
+    "offset": 1.175,
+    "duration": 0.2125
+   },
+   {
+    "text": "bisa",
+    "offset": 1.3875,
+    "duration": 0.2125
+   },
+   {
+    "text": "membuktikannya",
+    "offset": 1.6,
+    "duration": 0.9125
+   }
+  ]
+ }
+]
