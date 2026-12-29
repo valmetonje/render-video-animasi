@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Dialah pelakunya! Saya lihat sendiri!",
+  "file": "episodes/mangga/suara/line1.mp3",
+  "words": [
+   {
+    "text": "Dialah",
+    "offset": 0.1,
+    "duration": 0.404416
+   },
+   {
+    "text": "pelakunya",
+    "offset": 0.504416,
+    "duration": 0.674
+   },
+   {
+    "text": "Saya",
+    "offset": 1.998291,
+    "duration": 0.355375
+   },
+   {
+    "text": "lihat",
+    "offset": 2.353666,
+    "duration": 0.245083
+   },
+   {
+    "text": "sendiri",
+    "offset": 2.598791,
+    "duration": 0.58825
+   }
+  ]
+ }
+]
