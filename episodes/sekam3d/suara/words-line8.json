@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Mi-nya mengepul, sebentar lagi matang!",
+  "file": "episodes/sekam3d/suara/line8.mp3",
+  "words": [
+   {
+    "text": "Mi-nya",
+    "offset": 0.0982,
+    "duration": 0.2546
+   },
+   {
+    "text": "mengepul",
+    "offset": 0.3528,
+    "duration": 0.544
+   },
+   {
+    "text": "sebentar",
+    "offset": 1.1167,
+    "duration": 0.382
+   },
+   {
+    "text": "lagi",
+    "offset": 1.4986,
+    "duration": 0.1968
+   },
+   {
+    "text": "matang",
+    "offset": 1.6954,
+    "duration": 0.4977
+   }
+  ]
+ }
+]
