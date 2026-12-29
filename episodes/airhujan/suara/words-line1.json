@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Hujan deras begini, air genteng jangan dibuang!",
+  "file": "episodes/airhujan/suara/line1.mp3",
+  "words": [
+   {
+    "text": "Hujan",
+    "offset": 0.0995,
+    "duration": 0.367666
+   },
+   {
+    "text": "deras",
+    "offset": 0.467166,
+    "duration": 0.208333
+   },
+   {
+    "text": "begini",
+    "offset": 0.6755,
+    "duration": 0.576
+   },
+   {
+    "text": "air",
+    "offset": 1.521083,
+    "duration": 0.257333
+   },
+   {
+    "text": "genteng",
+    "offset": 1.778416,
+    "duration": 0.318625
+   },
+   {
+    "text": "jangan",
+    "offset": 2.097041,
+    "duration": 0.257333
+   },
+   {
+    "text": "dibuang",
+    "offset": 2.354416,
+    "duration": 0.563708
+   }
+  ]
+ }
+]
