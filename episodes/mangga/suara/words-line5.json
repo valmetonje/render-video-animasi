@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Maafkan saya. Saya hanya iri dan ikut-ikutan.",
+  "file": "episodes/mangga/suara/line5.mp3",
+  "words": [
+   {
+    "text": "Maafkan",
+    "offset": 0.1,
+    "duration": 0.525
+   },
+   {
+    "text": "saya",
+    "offset": 0.625,
+    "duration": 0.5625
+   },
+   {
+    "text": "Saya",
+    "offset": 2.025,
+    "duration": 0.325
+   },
+   {
+    "text": "hanya",
+    "offset": 2.35,
+    "duration": 0.2125
+   },
+   {
+    "text": "iri",
+    "offset": 2.5625,
+    "duration": 0.2625
+   },
+   {
+    "text": "dan",
+    "offset": 2.825,
+    "duration": 0.15
+   },
+   {
+    "text": "ikut-ikutan",
+    "offset": 2.975,
+    "duration": 0.8125
+   }
+  ]
+ }
+]
