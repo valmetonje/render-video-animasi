@@ -1,0 +1,68 @@
+name: Render Lomba Paling Heboh — 5 Komputer Paralel
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Nama episode / folder proyek"
+        required: true
+        default: "lomba"
+      total_frames:
+        description: "Total frame (70 detik x 30 fps)"
+        required: true
+        default: "2100"
+
+jobs:
+  render:
+    name: Komputer ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependensi renderer (Canvas2D, tanpa browser)
+        run: npm install --no-audit --no-fund
+      - name: Render 420 frame jalur ini (1080x1920, 30 fps)
+        env:
+          EPISODE: ${{ inputs.episode }}
+          TOTAL_FRAMES: ${{ inputs.total_frames }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 5
+        run: node render-shard.mjs
+      - name: Upload frame jalur ini
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: out/frames/
+          retention-days: 3
+
+  gabung:
+    name: Gabung jadi MP4
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download semua frame (2.100)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: out/frames-all
+          merge-multiple: true
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Buat audio dialog sesuai timing
+        run: bash episodes/${{ inputs.episode }}/buat-audio.sh
+      - name: Encode MP4 final 70 detik 30 fps
+        run: bash gabung-mp4.sh
+      - name: Upload MP4 final
+        uses: actions/upload-artifact@v4
+        with:
+          name: lomba-paling-heboh-mp4
+          path: out/final.mp4
+          retention-days: 7
