@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Ilmu nyata! Sekam jadi mi dan cabai!",
+  "file": "episodes/sekam3d/suara/line12.mp3",
+  "words": [
+   {
+    "text": "Ilmu",
+    "offset": 0.087,
+    "duration": 0.359
+   },
+   {
+    "text": "nyata",
+    "offset": 0.4459,
+    "duration": 0.523
+   },
+   {
+    "text": "Sekam",
+    "offset": 1.6534,
+    "duration": 0.4717
+   },
+   {
+    "text": "jadi",
+    "offset": 2.1251,
+    "duration": 0.3178
+   },
+   {
+    "text": "mi",
+    "offset": 2.443,
+    "duration": 0.1845
+   },
+   {
+    "text": "dan",
+    "offset": 2.6276,
+    "duration": 0.2358
+   },
+   {
+    "text": "cabai",
+    "offset": 2.8634,
+    "duration": 0.5435
+   }
+  ]
+ }
+]
