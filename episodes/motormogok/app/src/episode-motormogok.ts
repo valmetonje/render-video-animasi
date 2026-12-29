@@ -183,7 +183,7 @@ function tree(x: number, z: number, s = 1) {
 }
 tree(-3.5, 7.5, 1.05);
 tree(-8.5, -6.5, 1.25); tree(-4.5, -8.5, 1.05); tree(0.5, -9.5, 1.2);
-tree(5.5, -8.8, 1.0); tree(10.5, -6.8, 1.2); tree(-9.5, 5.5, 1.1); tree(12.5, 5.0, 1.15);
+tree(5.5, -8.8, 1.0); tree(10.5, -6.8, 1.2); tree(-9.5, 5.5, 1.1); tree(16.5, 12.5, 1.15); tree(6.0, 13.0, 1.0);
 {
   const r = rnd(2024);
   for (let i = 0; i < 46; i++) {
@@ -777,11 +777,11 @@ function applyTime(t: number) {
   } else if (si >= 13) { // sapi sama ikut di tepi tanjakan, melambai di puncak
     const wave = si === 15 ? Math.abs(Math.sin(t * 6)) * 0.16 : 0;
     cow.update(t, 0.1, si === 15 ? 1 : 0);
-    cow.root.position.set(si === 15 ? 14.3 : mx + 2.6, hAt(si === 15 ? 14.3 : mx + 2.6) + wave, 3.1);
+    cow.root.position.set(si === 15 ? 14.6 : mx + 3.2, hAt(si === 15 ? 14.6 : mx + 3.2) + wave, si === 15 ? 2.9 : -3.6);
     cow.root.rotation.y = -0.85 + Math.sin(t * 6) * (si === 15 ? 0.14 : 0.03);
     calf.root.visible = si === 15;
     if (si === 15) { calf.update(t + 2, 0.2, 1); calf.root.position.set(15.4, hAt(15.4) + Math.abs(Math.sin(t*6+1))*0.1, 3.8); calf.root.rotation.y = -0.8; }
-    footprints.push({ name: "sapi", x: cow.root.position.x, z: 3.1, r: 0.8 });
+    footprints.push({ name: "sapi", x: cow.root.position.x, z: cow.root.position.z, r: 0.8 });
   } else if (si === 12) {
     const peek = smooth(lt / 1.6);
     cow.update(t, 0.06, 0);
@@ -799,7 +799,7 @@ function applyTime(t: number) {
     const pop = si === 14 ? smooth(lt / 1.1) : 1;
     const bounce = 1 + Math.sin(Math.min(1, pop) * Math.PI) * 0.35;
     likeGroup.scale.setScalar(Math.max(0.01, pop * bounce) * (si === 15 ? 1.25 : 1.0));
-    likeGroup.position.set(mx + (si === 15 ? 0.4 : 1.9), mh + 3.6 + Math.sin(t * 2.6) * 0.16, si === 15 ? -1.6 : -0.6);
+    likeGroup.position.set(mx + (si === 15 ? 0.2 : 1.7), mh + 3.35 + Math.sin(t * 2.6) * 0.16, si === 15 ? 0.9 : 1.4);
     likeGroup.rotation.y = Math.sin(t * 1.9) * 0.38;
     likeGroup.rotation.z = Math.sin(t * 2.3) * 0.07;
   }
@@ -918,7 +918,7 @@ function applyTime(t: number) {
     roll = Math.sin(clamp(lt / 3) * Math.PI) * 0.09; // miring tegang sesaat
   } else if (si === 14) { // orbit 360 atas ke bawah saat naik, kampung + like terlihat
     const az = 0.9 + q * Math.PI * 2;
-    camera.position.set(mx + Math.sin(az) * 7.4, mh + lerp(5.6, 2.3, smooth(q)), Math.cos(az) * 7.4);
+    camera.position.set(mx + Math.sin(az) * 6.4, mh + lerp(5.2, 2.4, smooth(q)), Math.cos(az) * 6.4);
     look.set(mx + 0.4, mh + 1.7, 0);
   } else if (si === 13) { // tracking samping tanjakan kuat
     camera.position.set(mx + 2.4, mh + 2.5, 7.6);
