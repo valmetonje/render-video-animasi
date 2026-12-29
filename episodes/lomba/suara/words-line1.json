@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Tahun ini saya yang juara. Lihat saja!",
+  "file": "/tmp/l1out/line1.mp3",
+  "words": [
+   {
+    "text": "Tahun",
+    "offset": 0.1,
+    "duration": 0.377625
+   },
+   {
+    "text": "ini",
+    "offset": 0.477625,
+    "duration": 0.390625
+   },
+   {
+    "text": "saya",
+    "offset": 0.86825,
+    "duration": 0.533833
+   },
+   {
+    "text": "yang",
+    "offset": 1.402083,
+    "duration": 0.260416
+   },
+   {
+    "text": "juara",
+    "offset": 1.6625,
+    "duration": 0.664083
+   },
+   {
+    "text": "Lihat",
+    "offset": 3.201041,
+    "duration": 0.442708
+   },
+   {
+    "text": "saja",
+    "offset": 3.64375,
+    "duration": 0.690125
+   }
+  ]
+ }
+]
