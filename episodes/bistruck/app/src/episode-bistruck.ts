@@ -142,7 +142,7 @@ function applyTime(t:number){
   // sapi tepi jalan melambai (loncat kecil + kepala)
   const wave=si===5||si===2;
   cow.update(t,0.08,wave?1:0);
-  cow.root.position.set(si>=4?-1.5:4.8,wave?Math.abs(Math.sin(t*6))*0.14:0,4.6);
+  cow.root.position.set(si>=4?-3.2:5.2,wave?Math.abs(Math.sin(t*6))*0.14:0,4.6);
   cow.root.rotation.y=-0.7+(wave?Math.sin(t*6)*0.13:0);
   if(si===0){
     put(boy,tx+3.4,3.6,0.2); pose(boy,t,{face:"wow",armRX:-2.5+Math.sin(t*7.5)*0.3,armRZ:-0.45,bob:Math.abs(Math.sin(t*6))*0.05});
@@ -181,12 +181,12 @@ function applyTime(t:number){
   if(talk("cowok")) boy.face("talk"); if(talk("cewek")) girl.face("talk");
   // kamera
   const look=new THREE.Vector3(0,1.8,0);
-  if(si===0){ camera.position.set(tx+1.5,3.0,11.5); look.set(tx,1.9,1.2); }
-  else if(si===1){ camera.position.set(tx+5.2,2.7,8.6); look.set(tx+2.2,1.8,1.6); }
-  else if(si===2){ const az=0.6+q*Math.PI*2; camera.position.set(tx+Math.sin(az)*8.6,3.4+Math.sin(q*Math.PI*2)*1.1,1.85+Math.cos(az)*8.6); look.set(tx,1.9,1.85); }
-  else if(si===3){ camera.position.set(bx+1.0,3.1,11.8); look.set(bx,2.0,-1.2); }
-  else if(si===4){ const k=smooth(q); camera.position.set(lerp(6,-4,k),lerp(9.5,3.0,k),lerp(11,10,k)); look.set(lerp(2,-2,k),1.9,0); }
-  else { camera.position.set(-1.2,3.4,13.5); look.set(-1.5,2.0,0); }
+  if(si===0){ camera.position.set(tx+0.5,3.6,16.5); look.set(tx,1.9,1.2); }
+  else if(si===1){ camera.position.set(tx+6.5,3.2,12.5); look.set(tx+1.8,1.8,1.6); }
+  else if(si===2){ const az=0.6+q*Math.PI*2; camera.position.set(tx+Math.sin(az)*11.5,3.8+Math.sin(q*Math.PI*2)*1.2,1.85+Math.cos(az)*11.5); look.set(tx,1.9,1.85); }
+  else if(si===3){ camera.position.set(bx-0.5,3.8,16.5); look.set(bx,2.0,-1.2); }
+  else if(si===4){ const k=smooth(q); camera.position.set(lerp(7,-5,k),lerp(11,4.2,k),lerp(15,14,k)); look.set(lerp(2,-2,k),1.9,0); }
+  else { camera.position.set(-1.2,4.0,17.5); look.set(-1.5,2.0,0); }
   camera.up.set(0,1,0); camera.lookAt(look); camera.fov=40; camera.updateProjectionMatrix();
   if(!skipRender) renderer.render(scene,camera);
 }
