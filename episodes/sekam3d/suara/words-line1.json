@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Api biru ini dari sekam padi!",
+  "file": "episodes/sekam3d/suara/line1.mp3",
+  "words": [
+   {
+    "text": "Api",
+    "offset": 0.0991,
+    "duration": 0.2777
+   },
+   {
+    "text": "biru",
+    "offset": 0.3768,
+    "duration": 0.1736
+   },
+   {
+    "text": "ini",
+    "offset": 0.5505,
+    "duration": 0.2315
+   },
+   {
+    "text": "dari",
+    "offset": 0.782,
+    "duration": 0.162
+   },
+   {
+    "text": "sekam",
+    "offset": 0.944,
+    "duration": 0.2546
+   },
+   {
+    "text": "padi",
+    "offset": 1.1986,
+    "duration": 0.4398
+   }
+  ]
+ }
+]
