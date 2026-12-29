@@ -1,0 +1,48 @@
+[
+ {
+  "text": "Kalau berani menuduh, berani membuktikan. Di sini, sekarang!",
+  "file": "episodes/mangga/suara/line2.mp3",
+  "words": [
+   {
+    "text": "Kalau",
+    "offset": 0.1,
+    "duration": 0.392166
+   },
+   {
+    "text": "berani",
+    "offset": 0.492166,
+    "duration": 0.392166
+   },
+   {
+    "text": "menuduh",
+    "offset": 0.884333,
+    "duration": 0.6495
+   },
+   {
+    "text": "berani",
+    "offset": 1.852458,
+    "duration": 0.526958
+   },
+   {
+    "text": "membuktikan",
+    "offset": 2.379416,
+    "duration": 0.943625
+   },
+   {
+    "text": "Di",
+    "offset": 4.143125,
+    "duration": 0.208333
+   },
+   {
+    "text": "sini",
+    "offset": 4.351458,
+    "duration": 0.6005
+   },
+   {
+    "text": "sekarang",
+    "offset": 5.258333,
+    "duration": 0.882333
+   }
+  ]
+ }
+]
