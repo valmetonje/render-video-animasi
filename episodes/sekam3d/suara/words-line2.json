@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Sekam kandang sapi, jangan dibuang!",
+  "file": "episodes/sekam3d/suara/line2.mp3",
+  "words": [
+   {
+    "text": "Sekam",
+    "offset": 0.1,
+    "duration": 0.544
+   },
+   {
+    "text": "kandang",
+    "offset": 0.644,
+    "duration": 0.3472
+   },
+   {
+    "text": "sapi",
+    "offset": 0.9912,
+    "duration": 0.5671
+   },
+   {
+    "text": "jangan",
+    "offset": 1.8708,
+    "duration": 0.382
+   },
+   {
+    "text": "dibuang",
+    "offset": 2.2528,
+    "duration": 0.706
+   }
+  ]
+ }
+]
