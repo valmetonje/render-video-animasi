@@ -1,0 +1,22 @@
+{
+  "name": "episode-trukcabai-dunia-bloxe",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config app/vite.config.ts",
+    "probe": "node render-range.mjs --probe",
+    "stills": "node render-range.mjs --stills",
+    "render": "node render-range.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
