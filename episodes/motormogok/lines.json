@@ -58,5 +58,35 @@
   "text": "Hati-hati Mas, jangan ngebut! Sapinya saja sampai geleng-geleng kepala!",
   "voice": "id-ID-GadisNeural",
   "pitch": "+2Hz"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 65.7,
+  "end": 69.566,
+  "duration": 3.866,
+  "text": "Nah, hidup! Langsung naik ke puncak gunung, tanjakannya kuat!",
+  "voice": "mesin-muse-cowok-hype",
+  "pitch": "-"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 70.2,
+  "end": 75.467,
+  "duration": 5.267,
+  "text": "Yang suka, pencet like dan subscribe ya! Biar motornya makin kuat naik!",
+  "voice": "mesin-muse-cewek-lembut",
+  "pitch": "-"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 75.8,
+  "end": 78.777,
+  "duration": 2.977,
+  "text": "Like kalian bikin tanjakan terasa ringan! Sampai jumpa!",
+  "voice": "mesin-muse-cowok-hype",
+  "pitch": "-"
  }
 ]
