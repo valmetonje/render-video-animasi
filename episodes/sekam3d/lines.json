@@ -1,0 +1,134 @@
+[
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 0.5,
+  "end": 2.388,
+  "duration": 1.888,
+  "text": "Api biru ini dari sekam padi!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 4.4,
+  "end": 7.609,
+  "duration": 3.209,
+  "text": "Sekam kandang sapi, jangan dibuang!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 8.8,
+  "end": 10.815,
+  "duration": 2.015,
+  "text": "Kita angkut sekamnya ke halaman rumah!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 13.3,
+  "end": 16.243,
+  "duration": 2.943,
+  "text": "Tuang ke drum, padatkan pelan-pelan.",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "tetangga",
+  "who": "tetangga",
+  "start": 17.3,
+  "end": 20.937,
+  "duration": 3.637,
+  "text": "Aduh asapnya! Masak apa ini?",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "-8Hz",
+  "rate": "+6%"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 21.3,
+  "end": 24.276,
+  "duration": 2.976,
+  "text": "Sabar Bu, gas naik, api jadi biru!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 26.3,
+  "end": 29.416,
+  "duration": 3.116,
+  "text": "Eh, sapinya ikut mengintip mi kita!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 30.4,
+  "end": 32.843,
+  "duration": 2.443,
+  "text": "Mi-nya mengepul, sebentar lagi matang!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 35.3,
+  "end": 38.679,
+  "duration": 3.379,
+  "text": "Enak! Gurih dan tidak bau asap!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 39.3,
+  "end": 41.94,
+  "duration": 2.64,
+  "text": "Arang sekamnya jadi pupuk, jangan dibuang!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 43.0,
+  "end": 46.209,
+  "duration": 3.209,
+  "text": "Lihat, cabainya subur dan merah-merah!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+8%"
+ },
+ {
+  "speaker": "tetangga",
+  "who": "tetangga",
+  "start": 46.2,
+  "end": 49.857,
+  "duration": 3.657,
+  "text": "Ilmu nyata! Sekam jadi mi dan cabai!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "-8Hz",
+  "rate": "+6%"
+ }
+]
