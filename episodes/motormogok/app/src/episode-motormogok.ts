@@ -231,7 +231,7 @@ hut(-9.2, -7.4, "#dcc7a4", 1.0);
 const hutCols = ["#e9dab9", "#f0d8c8", "#d8e4c8", "#f2e4b8", "#e4d0e8", "#cfe0ea"];
 [[6.5,-10.5,0.9],[9.5,-11.5,1.0],[12.5,-10,0.95],[15.5,-11.8,1.05],[18.5,-10.2,0.9],
  [7.5,-14.5,1.1],[11,-15,1.15],[14.5,-14.2,1.0],[17.5,-15.2,1.1],[20.5,-13.5,1.0],
- [8,9.5,0.9],[11.5,10.5,1.0],[15,9.8,0.95],[18.5,11,1.05],[13,13.5,1.1],[17,14,1.0]
+ [8,14.5,0.9],[11.5,15.5,1.0],[15,14.8,0.95],[18.5,16,1.05],[13,18,1.1],[17,18.5,1.0]
 ].forEach(([x,z,sc],i)=>hut(x,z,hutCols[i%hutCols.length],sc));
 // puncak gunung besar + salju + bendera merah putih kecil di ujung tanjakan
 {
@@ -798,8 +798,8 @@ function applyTime(t: number) {
   if (likeGroup.visible) {
     const pop = si === 14 ? smooth(lt / 1.1) : 1;
     const bounce = 1 + Math.sin(Math.min(1, pop) * Math.PI) * 0.35;
-    likeGroup.scale.setScalar(Math.max(0.01, pop * bounce) * (si === 15 ? 1.25 : 1.0));
-    likeGroup.position.set(mx + (si === 15 ? 0.2 : 1.7), mh + 3.35 + Math.sin(t * 2.6) * 0.16, si === 15 ? 0.9 : 1.4);
+    likeGroup.scale.setScalar(Math.max(0.01, pop * bounce) * (si === 15 ? 0.78 : 0.62));
+    likeGroup.position.set(mx + (si === 15 ? 0.2 : 2.3), mh + 3.95 + Math.sin(t * 2.6) * 0.16, si === 15 ? -1.4 : -1.2);
     likeGroup.rotation.y = Math.sin(t * 1.9) * 0.38;
     likeGroup.rotation.z = Math.sin(t * 2.3) * 0.07;
   }
@@ -925,7 +925,7 @@ function applyTime(t: number) {
     look.set(mx - 0.2, mh + 1.35, 0);
   } else if (si === 15) { // puncak: lebar kampung rumah banyak + like besar
     const k = smooth(q);
-    camera.position.set(mx + lerp(1.5, 0.2, k), mh + lerp(3.2, 2.6, k), lerp(10.5, 9.4, k));
+    camera.position.set(mx + lerp(1.5, 0.2, k), mh + lerp(3.4, 2.9, k), lerp(12.0, 11.0, k));
     look.set(mx + 0.3, mh + 1.9, -0.5);
   } else if (si === 4 || si === 11) { // orbit 360 penuh mengelilingi aksi
     const a0 = si === 4 ? 0.5 : 0.9;
