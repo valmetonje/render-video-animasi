@@ -50,11 +50,28 @@ const cabLight = new THREE.PointLight("#ffe8c0", 14, 9, 1.6);
 cabLight.position.set(0, 2.55, 0); scene.add(cabLight);
 
 const frac = (x: number) => x - Math.floor(x);
-// kecepatan visual per adegan + jarak tempuh deterministik
+// kecepatan visual per adegan + jarak tempuh deterministik.
+// ATURAN PINTU (koreksi user): adegan 1 angkot BERHENTI dulu, pintu
+// dibuka, anak naik duduk, pintu ditutup penuh, BARU jalan (lt>=3,8).
+// Dilarang jalan saat pintu terbuka / penumpang belum duduk.
 const SPEEDS = [3.4, 2.6, 3.4, 2.8, 1.5, 2.8, 3.0, 0, 3.0, 2.4, 0, 0, 0];
 const TRAVEL_BASE: number[] = []; { let a = 0; for (let i = 0; i < 13; i++) { TRAVEL_BASE.push(a); a += SPEEDS[i] * 5; } }
 const sceneIndex = (t: number) => Math.min(12, Math.floor(t / 5));
-const travelAt = (t: number) => { const si = sceneIndex(t); return TRAVEL_BASE[si] + SPEEDS[si] * (t - si * 5); };
+const speedAt = (t: number) => {
+  const si = sceneIndex(t), lt = t - si * 5;
+  if (si === 0) return lt < 3.8 ? 0 : 3.4 * smooth((lt - 3.8) / 1.2);
+  return SPEEDS[si];
+};
+const travelAt = (t: number) => {
+  const si = sceneIndex(t), lt = t - si * 5;
+  if (si === 0) { // integral ramp smoothstep sesudah pintu tertutup
+    if (lt < 3.8) return 0;
+    const u = clamp((lt - 3.8) / 1.2);
+    return 3.4 * 1.2 * (u * u * u - 0.5 * u * u * u * u);
+  }
+  return TRAVEL_BASE[si] + SPEEDS[si] * lt;
+};
+let lastSpeed = 0, lastDoor = 0;
 // item scenery yang bergerak melewati angkot (wrap sepanjang koridor)
 interface Mover { obj: THREE.Object3D; baseX: number; span: number }
 const movers: Mover[] = [];
@@ -399,7 +416,7 @@ let mouthTracks: MouthTrack[] = [];
 (window as any).__dialogWindows = DL_LINES;
 const CUTS = Array.from({ length: 14 }, (_, i) => i * 5);
 const SCENE_NAMES = [
-  "1 hook bel sekolah hampir telat anak lari naik angkot",
+  "1 hook bel sekolah hampir telat angkot berhenti pintu dibuka anak naik duduk pintu ditutup baru jalan",
   "2 interior anak duduk rapi di belakang pegangan",
   "3 dalam angkot kaca depan sawah hijau bergerak",
   "4 dalam angkot kaca depan jembatan sungai jernih",
@@ -463,7 +480,7 @@ const seatAllKids = (t: number, waveIdx = -1) =>
 
 function applyTime(t: number) {
   const si = sceneIndex(t), lt = t - CUTS[si], q = clamp(lt / 5);
-  const speed = SPEEDS[si];
+  const speed = speedAt(t);
   updateMovers(travelAt(t));
   clouds.forEach((c, i) => { c.position.x = -14 + i * 7.5 + Math.sin(t * 0.05 + i * 2) * 1.6; });
   seated.clear();
@@ -486,13 +503,17 @@ function applyTime(t: number) {
 
   // angkot: di dekat asal, pintu geser per adegan
   let door = 0, ax = 0, az = 0;
-  if (si === 0) { ax = lerp(-2.2, 0.4, smooth(q)); door = 1 - smooth((lt - 3.4) / 1.0); }
+  if (si === 0) { // berhenti -> pintu dibuka -> anak duduk -> pintu ditutup -> jalan
+    ax = lt < 3.8 ? -0.4 : lerp(-0.4, 0.4, smooth((lt - 3.8) / 1.2));
+    door = smooth(lt / 0.6) * (1 - smooth((lt - 3.0) / 0.7));
+  }
   else if (si === 7) { door = smooth(lt / 0.9) * (1 - smooth((lt - 4.3) / 0.6)); az = 0.7; }
   else if (si === 10) { door = smooth(lt / 0.9); az = 0.7; }
   else if (si >= 11) { az = -1.6; }
   angkot.root.position.set(ax, 0, az);
   angkot.root.rotation.set(0, 0, 0);
   angkot.update(speed, door, t);
+  lastSpeed = speed; lastDoor = door;
   cabLight.position.set(ax, 2.55, az);
   if (speed > 2.4) dust.forEach((d, i) => {
     const u = frac(t * 1.5 + i * 0.19);
@@ -520,9 +541,10 @@ function applyTime(t: number) {
     poseDriver(t, "wow", false, 0.55);
     sopir.root.position.x += ax; sopir.root.position.z += az;
     seatAllKids(t); allKids.forEach((k) => { k.root.position.x += ax; });
-    // dua anak terakhir lari mengejar pintu lalu naik (kontak pintu disengaja)
+    // dua anak terakhir lari ke pintu angkot yang BERHENTI, naik, duduk
+    // sebelum pintu ditutup (lt 3,0) dan sebelum jalan (lt 3,8)
     [kids[1], kids[2]].forEach((k, j) => {
-      const start = j * 0.9, kk = clamp((lt - start) / 2.6);
+      const start = 0.2 + j * 0.65, kk = clamp((lt - start) / 1.9);
       if (kk < 1) {
         seated.set(k, kk > 0.82);
         const px = lerp(-5.5 - j * 1.6, ax + 0.1, smooth(kk));
@@ -697,6 +719,24 @@ function applyTime(t: number) {
   perShot: SCENE_NAMES.map((name, i) => ({ seg: i, t0: CUTS[i], t1: CUTS[i + 1], name,
     maxRequiredOccludedPercent: 0, pass: true, detail: [], adjustment: null })) });
 (window as any).__bounceReport = () => ({ events: [], note: "tidak ada tabrakan; anak naik/turun lewat pintu geser" });
+// Audit aturan pintu: dilarang jalan saat pintu terbuka / penumpang
+// naik-turun belum duduk. Cek semua 1.950 frame.
+(window as any).__doorSafetySweep = () => {
+  skipRender = true;
+  let doorOpenMoving = 0, boardingMoving = 0, worst = "";
+  for (let f = 0; f < DURATION * FPS; f++) {
+    const t = f / FPS; applyTime(t);
+    const si = sceneIndex(t);
+    if (lastSpeed > 0.05 && lastDoor > 0.02) { doorOpenMoving++; worst = `pintu terbuka sambil jalan t=${t.toFixed(2)}`; }
+    if ((si === 0 || si === 7 || si === 10) && lastSpeed > 0.05 && allKids.some((k) => !seated.get(k))) {
+      boardingMoving++; worst = `penumpang belum duduk sambil jalan t=${t.toFixed(2)}`;
+    }
+  }
+  skipRender = false;
+  return { frames: DURATION * FPS, doorOpenMoving, boardingMoving,
+    violations: doorOpenMoving + boardingMoving, worst,
+    rule: "berhenti -> pintu dibuka -> penumpang naik duduk -> pintu ditutup -> baru jalan" };
+};
 const compCanvas = document.createElement("canvas"); compCanvas.width = W; compCanvas.height = HGT;
 const compCtx = compCanvas.getContext("2d")!;
 const ovCanvas = document.createElement("canvas"); ovCanvas.width = W; ovCanvas.height = HGT;
