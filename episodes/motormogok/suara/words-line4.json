@@ -1,0 +1,58 @@
+[
+ {
+  "text": "Tenang, tambal dulu pakai sabun batangan. Nanti isi bensin botolan!",
+  "file": "episodes/motormogok/suara/line4.mp3",
+  "words": [
+   {
+    "text": "Tenang",
+    "offset": 0.1,
+    "duration": 0.575
+   },
+   {
+    "text": "tambal",
+    "offset": 1.0125,
+    "duration": 0.4375
+   },
+   {
+    "text": "dulu",
+    "offset": 1.45,
+    "duration": 0.3375
+   },
+   {
+    "text": "pakai",
+    "offset": 1.7875,
+    "duration": 0.375
+   },
+   {
+    "text": "sabun",
+    "offset": 2.1625,
+    "duration": 0.475
+   },
+   {
+    "text": "batangan",
+    "offset": 2.6375,
+    "duration": 0.7375
+   },
+   {
+    "text": "Nanti",
+    "offset": 4.2125,
+    "duration": 0.4875
+   },
+   {
+    "text": "isi",
+    "offset": 4.7,
+    "duration": 0.325
+   },
+   {
+    "text": "bensin",
+    "offset": 5.025,
+    "duration": 0.5
+   },
+   {
+    "text": "botolan",
+    "offset": 5.525,
+    "duration": 0.775
+   }
+  ]
+ }
+]
