@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Install dependensi renderer (Canvas2D, tanpa browser)
         run: npm install --no-audit --no-fund
       - name: Render 420 frame jalur ini (1080x1920, 30 fps)
