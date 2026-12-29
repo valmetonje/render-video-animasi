@@ -1,0 +1,90 @@
+name: Render Sopir Angkot Antar Anak Sekolah — 5 Komputer Paralel
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    name: Komputer ${{ matrix.shard }} (frame ${{ matrix.shard }}x390)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependensi
+        working-directory: episodes/angkot
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium Playwright
+        working-directory: episodes/angkot
+        run: npx playwright install --with-deps chromium
+      - name: Pastikan ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Build episode
+        working-directory: episodes/angkot
+        run: npm run build
+      - name: Render 390 frame jalur ini
+        working-directory: episodes/angkot
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          START=$((SHARD * 390)); END=$((START + 390))
+          node render-range.mjs --range=$START,$END
+          JUMLAH=$(ls out/frames/frame-*.jpg | wc -l); echo "Frame: $JUMLAH"; test "$JUMLAH" -eq 390
+      - name: Encode segmen
+        working-directory: episodes/angkot
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          START=$((SHARD * 390))
+          ffmpeg -y -v error -framerate 30 -start_number "$START" -i out/frames/frame-%05d.jpg \
+            -frames:v 390 -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p -r 30 -g 30 \
+            -video_track_timescale 30000 "segmen-$SHARD.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angkot-${{ matrix.shard }}
+          path: episodes/angkot/segmen-${{ matrix.shard }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+  gabung:
+    name: Gabung angkot + suara Muse
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: angkot-*
+          path: segmen
+          merge-multiple: true
+      - name: Pastikan ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Concat + mix suara Muse + mux 65 detik
+        run: |
+          mkdir -p out
+          for i in 0 1 2 3 4; do echo "file '$PWD/segmen/segmen-$i.mp4'" >> daftar.txt; done
+          ffmpeg -y -v error -f concat -safe 0 -i daftar.txt -c copy out/video-65.mp4
+          if [ -f episodes/angkot/buat-audio-muse.py ]; then
+            python3 episodes/angkot/buat-audio-muse.py
+            ffmpeg -y -v error -i out/video-65.mp4 -i out/audio-angkot.wav \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+              -t 65 -movflags +faststart out/sopir-angkot-sekolah-65s-720x1280.mp4
+          else
+            echo "PERINGATAN: buat-audio-muse.py belum ada; mux tanpa suara dialog"
+            ffmpeg -y -v error -i out/video-65.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+              -t 65 -movflags +faststart out/sopir-angkot-sekolah-65s-720x1280.mp4
+          fi
+          ffprobe -v error -count_frames -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 out/sopir-angkot-sekolah-65s-720x1280.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sopir-angkot-sekolah
+          path: out/sopir-angkot-sekolah-65s-720x1280.mp4
+          if-no-files-found: error
+          retention-days: 7
