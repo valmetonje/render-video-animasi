@@ -31,7 +31,7 @@ sfx = [
 ]
 for j,(src,f) in enumerate(sfx):
     inputs += ["-f","lavfi","-i",src]
-    filt.append(f"[{len(lines)+j}]{f}[a{6+j}]")
+    filt.append(f"[{len(lines)+j}]{f}[a{len(lines)+j}]")
 n = len(lines)+len(sfx)
 filt.append("".join(f"[a{i}]" for i in range(n)) +
     f"amix=inputs={n}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,volume=1.4dB,alimiter=limit=0.89,"
