@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Arang sekamnya jadi pupuk, jangan dibuang!",
+  "file": "episodes/sekam3d/suara/line10.mp3",
+  "words": [
+   {
+    "text": "Arang",
+    "offset": 0.0982,
+    "duration": 0.2315
+   },
+   {
+    "text": "sekamnya",
+    "offset": 0.3296,
+    "duration": 0.382
+   },
+   {
+    "text": "jadi",
+    "offset": 0.7116,
+    "duration": 0.1852
+   },
+   {
+    "text": "pupuk",
+    "offset": 0.8968,
+    "duration": 0.4398
+   },
+   {
+    "text": "jangan",
+    "offset": 1.5333,
+    "duration": 0.3241
+   },
+   {
+    "text": "dibuang",
+    "offset": 1.8574,
+    "duration": 0.5324
+   }
+  ]
+ }
+]
