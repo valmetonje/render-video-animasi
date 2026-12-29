@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Kita angkut sekamnya ke halaman rumah!",
+  "file": "episodes/sekam3d/suara/line3.mp3",
+  "words": [
+   {
+    "text": "Kita",
+    "offset": 0.0982,
+    "duration": 0.2546
+   },
+   {
+    "text": "angkut",
+    "offset": 0.3528,
+    "duration": 0.2199
+   },
+   {
+    "text": "sekamnya",
+    "offset": 0.5727,
+    "duration": 0.3704
+   },
+   {
+    "text": "ke",
+    "offset": 0.943,
+    "duration": 0.0695
+   },
+   {
+    "text": "halaman",
+    "offset": 1.0125,
+    "duration": 0.2893
+   },
+   {
+    "text": "rumah",
+    "offset": 1.3018,
+    "duration": 0.463
+   }
+  ]
+ }
+]
