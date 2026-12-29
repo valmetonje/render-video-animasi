@@ -1,0 +1,62 @@
+[
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 2.0,
+  "end": 5.744,
+  "duration": 3.744,
+  "text": "Hujan deras begini, air genteng jangan dibuang!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 12.0,
+  "end": 16.32,
+  "duration": 4.32,
+  "text": "Air keruh begitu mau dipakai apa, Mas?",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 22.0,
+  "end": 27.544,
+  "duration": 5.544,
+  "text": "Disaring pasir, arang, sama kerikil. Lihat saja!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 32.0,
+  "end": 35.768,
+  "duration": 3.768,
+  "text": "Lho, kok airnya jadi jernih begini?",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 42.0,
+  "end": 45.936,
+  "duration": 3.936,
+  "text": "Buat cuci piring dan siram tanaman, hemat air sumur!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 54.0,
+  "end": 59.712,
+  "duration": 5.712,
+  "text": "Sapinya saja minum. Besok saya ikut pasang talang!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz"
+ }
+]
