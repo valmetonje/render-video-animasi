@@ -1,0 +1,62 @@
+[
+ {
+  "pitch": "-2Hz",
+  "rate": "-4%",
+  "start": 3.2,
+  "text": "Tahun ini saya yang juara. Lihat saja!",
+  "voice": "id-ID-GadisNeural",
+  "who": "dokter",
+  "duration": 5.208,
+  "end": 8.408
+ },
+ {
+  "pitch": "+3Hz",
+  "rate": "+2%",
+  "start": 23.0,
+  "text": "Jalan pintas ini rahasia saya. Jangan bilang-bilang!",
+  "voice": "ms-MY-YasminNeural",
+  "who": "buwati",
+  "duration": 5.736,
+  "end": 28.736
+ },
+ {
+  "pitch": "-2Hz",
+  "rate": "+4%",
+  "start": 33.0,
+  "text": "Hei, itu bukan jalan pintas, itu jalan buntu!",
+  "voice": "id-ID-GadisNeural",
+  "who": "dokter",
+  "duration": 5.28,
+  "end": 38.28
+ },
+ {
+  "pitch": "+3Hz",
+  "rate": "+2%",
+  "start": 47.5,
+  "text": "Lho, yang santai itu kok sudah di garis akhir?",
+  "voice": "ms-MY-YasminNeural",
+  "who": "buwati",
+  "duration": 4.488,
+  "end": 51.988
+ },
+ {
+  "pitch": "-2Hz",
+  "rate": "-4%",
+  "start": 55.5,
+  "text": "Pelan tapi pasti. Kita kalah sama yang santai.",
+  "voice": "id-ID-GadisNeural",
+  "who": "dokter",
+  "duration": 5.448,
+  "end": 60.948
+ },
+ {
+  "pitch": "+3Hz",
+  "rate": "-2%",
+  "start": 63.0,
+  "text": "Tahun depan saya ikut jalan santai saja.",
+  "voice": "ms-MY-YasminNeural",
+  "who": "buwati",
+  "duration": 3.84,
+  "end": 66.84
+ }
+]
