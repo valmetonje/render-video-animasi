@@ -1,0 +1,68 @@
+[
+ {
+  "speaker": "perangkat",
+  "who": "perangkat",
+  "start": 1.0,
+  "end": 5.008,
+  "duration": 4.008,
+  "text": "Dialah pelakunya! Saya lihat sendiri!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+2%"
+ },
+ {
+  "speaker": "guru",
+  "who": "guru",
+  "start": 7.5,
+  "end": 14.46,
+  "duration": 6.96,
+  "text": "Kalau berani menuduh, berani membuktikan. Di sini, sekarang!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+2%"
+ },
+ {
+  "speaker": "perangkat",
+  "who": "perangkat",
+  "start": 24.0,
+  "end": 27.36,
+  "duration": 3.36,
+  "text": "Saya... saya tidak bisa membuktikannya.",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+0%"
+ },
+ {
+  "speaker": "guru",
+  "who": "guru",
+  "start": 36.0,
+  "end": 41.496,
+  "duration": 5.496,
+  "text": "Jejak ini bukan punya saya. Ini punya orang lain!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+2%"
+ },
+ {
+  "speaker": "perangkat",
+  "who": "perangkat",
+  "start": 50.0,
+  "end": 54.632,
+  "duration": 4.632,
+  "text": "Maafkan saya. Saya hanya iri dan ikut-ikutan.",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz",
+  "rate": "+0%"
+ },
+ {
+  "speaker": "guru",
+  "who": "guru",
+  "start": 57.0,
+  "end": 63.72,
+  "duration": 6.72,
+  "text": "Nama baik itu dijaga, bukan diinjak. Tapi saya maafkan.",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz",
+  "rate": "+0%"
+ }
+]
