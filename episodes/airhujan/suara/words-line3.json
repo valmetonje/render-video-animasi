@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Disaring pasir, arang, sama kerikil. Lihat saja!",
+  "file": "episodes/airhujan/suara/line3.mp3",
+  "words": [
+   {
+    "text": "Disaring",
+    "offset": 0.0995,
+    "duration": 0.428916
+   },
+   {
+    "text": "pasir",
+    "offset": 0.528416,
+    "duration": 0.514708
+   },
+   {
+    "text": "arang",
+    "offset": 1.31275,
+    "duration": 0.502458
+   },
+   {
+    "text": "sama",
+    "offset": 2.035791,
+    "duration": 0.343125
+   },
+   {
+    "text": "kerikil",
+    "offset": 2.378916,
+    "duration": 0.576
+   },
+   {
+    "text": "Lihat",
+    "offset": 3.7755,
+    "duration": 0.343125
+   },
+   {
+    "text": "saja",
+    "offset": 4.118625,
+    "duration": 0.58825
+   }
+  ]
+ }
+]
