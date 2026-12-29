@@ -31,13 +31,13 @@ sfx = [
 ]
 for j,(src,f) in enumerate(sfx):
     inputs += ["-f","lavfi","-i",src]
-    filt.append(f"[{6+j}]{f}[a{6+j}]")
-n = 6+len(sfx)
+    filt.append(f"[{len(lines)+j}]{f}[a{6+j}]")
+n = len(lines)+len(sfx)
 filt.append("".join(f"[a{i}]" for i in range(n)) +
     f"amix=inputs={n}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,volume=1.4dB,alimiter=limit=0.89,"
-    "aresample=48000,asetpts=N/SR/TB,apad=whole_dur=66,atrim=0:65,asetpts=N/SR/TB[out]")
+    "aresample=48000,asetpts=N/SR/TB,apad=whole_dur=81,atrim=0:80,asetpts=N/SR/TB[out]")
 subprocess.run(["ffmpeg","-y","-v","error",*inputs,"-filter_complex",";".join(filt),
                 "-map","[out]","-ar","48000","-ac","2",str(OUT/"audio-muse.wav")],check=True)
-subprocess.run(["ffmpeg","-y","-v","error","-i",str(OUT/"audio-muse.wav"),"-t","65",
+subprocess.run(["ffmpeg","-y","-v","error","-i",str(OUT/"audio-muse.wav"),"-t","80",
                 "-codec:a","libmp3lame","-b:a","192k",str(OUT/"audio-muse.mp3")],check=True)
 print("audio-muse.wav detik:", dur(OUT/"audio-muse.wav"))
