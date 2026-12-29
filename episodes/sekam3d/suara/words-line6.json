@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Sabar Bu, gas naik, api jadi biru!",
+  "file": "episodes/sekam3d/suara/line6.mp3",
+  "words": [
+   {
+    "text": "Sabar",
+    "offset": 0.0982,
+    "duration": 0.3472
+   },
+   {
+    "text": "Bu",
+    "offset": 0.4454,
+    "duration": 0.3472
+   },
+   {
+    "text": "gas",
+    "offset": 1.0357,
+    "duration": 0.2777
+   },
+   {
+    "text": "naik",
+    "offset": 1.3134,
+    "duration": 0.4051
+   },
+   {
+    "text": "api",
+    "offset": 1.9153,
+    "duration": 0.2083
+   },
+   {
+    "text": "jadi",
+    "offset": 2.1236,
+    "duration": 0.1852
+   },
+   {
+    "text": "biru",
+    "offset": 2.3088,
+    "duration": 0.4167
+   }
+  ]
+ }
+]
