@@ -34,7 +34,7 @@ for j,(src,f) in enumerate(sfx):
     filt.append(f"[{6+j}]{f}[a{6+j}]")
 n = 6+len(sfx)
 filt.append("".join(f"[a{i}]" for i in range(n)) +
-    f"amix=inputs={n}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,"
+    f"amix=inputs={n}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,volume=1.4dB,alimiter=limit=0.89,"
     "aresample=48000,asetpts=N/SR/TB,apad=whole_dur=66,atrim=0:65,asetpts=N/SR/TB[out]")
 subprocess.run(["ffmpeg","-y","-v","error",*inputs,"-filter_complex",";".join(filt),
                 "-map","[out]","-ar","48000","-ac","2",str(OUT/"audio-muse.wav")],check=True)
