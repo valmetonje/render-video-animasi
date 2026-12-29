@@ -1,0 +1,53 @@
+[
+ {
+  "text": "Lho, yang santai itu kok sudah di garis akhir?",
+  "file": "/tmp/lxout/line1.mp3",
+  "words": [
+   {
+    "text": "Lho",
+    "offset": 0.09975,
+    "duration": 0.710791
+   },
+   {
+    "text": "yang",
+    "offset": 1.129166,
+    "duration": 0.281875
+   },
+   {
+    "text": "santai",
+    "offset": 1.411041,
+    "duration": 0.416666
+   },
+   {
+    "text": "itu",
+    "offset": 1.827708,
+    "duration": 0.269583
+   },
+   {
+    "text": "kok",
+    "offset": 2.097291,
+    "duration": 0.281875
+   },
+   {
+    "text": "sudah",
+    "offset": 2.379166,
+    "duration": 0.343125
+   },
+   {
+    "text": "di",
+    "offset": 2.722291,
+    "duration": 0.073541
+   },
+   {
+    "text": "garis",
+    "offset": 2.795833,
+    "duration": 0.318625
+   },
+   {
+    "text": "akhir",
+    "offset": 3.114458,
+    "duration": 0.551458
+   }
+  ]
+ }
+]
