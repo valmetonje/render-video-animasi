@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Air keruh begitu mau dipakai apa, Mas?",
+  "file": "episodes/airhujan/suara/line2.mp3",
+  "words": [
+   {
+    "text": "Air",
+    "offset": 0.1,
+    "duration": 0.330875
+   },
+   {
+    "text": "keruh",
+    "offset": 0.430875,
+    "duration": 0.379916
+   },
+   {
+    "text": "begitu",
+    "offset": 0.810791,
+    "duration": 0.514708
+   },
+   {
+    "text": "mau",
+    "offset": 1.3255,
+    "duration": 0.257333
+   },
+   {
+    "text": "dipakai",
+    "offset": 1.582833,
+    "duration": 0.465666
+   },
+   {
+    "text": "apa",
+    "offset": 2.048541,
+    "duration": 0.539208
+   },
+   {
+    "text": "Mas",
+    "offset": 2.955375,
+    "duration": 0.526958
+   }
+  ]
+ }
+]
