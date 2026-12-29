@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Lihat, cabainya subur dan merah-merah!",
+  "file": "episodes/sekam3d/suara/line11.mp3",
+  "words": [
+   {
+    "text": "Lihat",
+    "offset": 0.1,
+    "duration": 0.4977
+   },
+   {
+    "text": "cabainya",
+    "offset": 0.9333,
+    "duration": 0.463
+   },
+   {
+    "text": "subur",
+    "offset": 1.3963,
+    "duration": 0.4861
+   },
+   {
+    "text": "dan",
+    "offset": 1.8824,
+    "duration": 0.2199
+   },
+   {
+    "text": "merah-merah",
+    "offset": 2.1023,
+    "duration": 0.8565
+   }
+  ]
+ }
+]
