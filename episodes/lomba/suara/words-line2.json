@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Jalan pintas ini rahasia saya. Jangan bilang-bilang!",
+  "file": "/tmp/l2out/line1.mp3",
+  "words": [
+   {
+    "text": "Jalan",
+    "offset": 0.1,
+    "duration": 0.490208
+   },
+   {
+    "text": "pintas",
+    "offset": 0.590208,
+    "duration": 0.428916
+   },
+   {
+    "text": "ini",
+    "offset": 1.019125,
+    "duration": 0.318625
+   },
+   {
+    "text": "rahasia",
+    "offset": 1.33775,
+    "duration": 0.502458
+   },
+   {
+    "text": "saya",
+    "offset": 1.840208,
+    "duration": 0.723041
+   },
+   {
+    "text": "Jangan",
+    "offset": 3.419125,
+    "duration": 0.502458
+   },
+   {
+    "text": "bilang-bilang",
+    "offset": 3.921583,
+    "duration": 0.992666
+   }
+  ]
+ }
+]
