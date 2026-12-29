@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Tuang ke drum, padatkan pelan-pelan.",
+  "file": "episodes/sekam3d/suara/line4.mp3",
+  "words": [
+   {
+    "text": "Tuang",
+    "offset": 0.1,
+    "duration": 0.3125
+   },
+   {
+    "text": "ke",
+    "offset": 0.4125,
+    "duration": 0.1158
+   },
+   {
+    "text": "drum",
+    "offset": 0.5282,
+    "duration": 0.4283
+   },
+   {
+    "text": "padatkan",
+    "offset": 1.2343,
+    "duration": 0.6482
+   },
+   {
+    "text": "pelan-pelan",
+    "offset": 1.8824,
+    "duration": 0.8102
+   }
+  ]
+ }
+]
