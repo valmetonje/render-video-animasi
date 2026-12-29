@@ -23,7 +23,7 @@ import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const FPS = 30, DUR = 65, W = 720, H = 1280, TOTAL = FPS * DUR;
+const FPS = 30, DUR = 80, W = 720, H = 1280, TOTAL = FPS * DUR;
 const SS = 1.25;
 const HTML = path.join(HERE, 'app/dist/motormogok.html');
 const STILL_TIMES = [1.6, 2.7, 7.5, 12.5, 17.5, 22.5, 27.5, 32.8, 37.5, 42.5, 47.5, 52.8, 57.5, 62.8]; // hook + tengah 13 adegan
