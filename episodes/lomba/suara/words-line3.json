@@ -1,0 +1,48 @@
+[
+ {
+  "text": "Hei, itu bukan jalan pintas, itu jalan buntu!",
+  "file": "/tmp/lxout/line1.mp3",
+  "words": [
+   {
+    "text": "Hei",
+    "offset": 0.1,
+    "duration": 0.721166
+   },
+   {
+    "text": "itu",
+    "offset": 1.20575,
+    "duration": 0.3125
+   },
+   {
+    "text": "bukan",
+    "offset": 1.51825,
+    "duration": 0.384625
+   },
+   {
+    "text": "jalan",
+    "offset": 1.902875,
+    "duration": 0.288458
+   },
+   {
+    "text": "pintas",
+    "offset": 2.191333,
+    "duration": 0.661041
+   },
+   {
+    "text": "itu",
+    "offset": 3.152875,
+    "duration": 0.288458
+   },
+   {
+    "text": "jalan",
+    "offset": 3.441333,
+    "duration": 0.384625
+   },
+   {
+    "text": "buntu",
+    "offset": 3.825958,
+    "duration": 0.637
+   }
+  ]
+ }
+]
