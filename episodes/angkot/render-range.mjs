@@ -148,6 +148,7 @@ async function probeReports(page) {
   const bounce = await page.evaluate(() => window.__bounceReport());
   const collisionRaw = await page.evaluate(() => window.__collisionSweep());
   const occ = await page.evaluate(() => window.__occlusionReport());
+  const door = await page.evaluate(() => window.__doorSafetySweep());
   const outDir = path.join(HERE, 'out/reports');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'bounce-angkot-report.json'), JSON.stringify(bounce, null, 1));
@@ -173,6 +174,8 @@ async function probeReports(page) {
       console.log(`*** VIOL ${k}: ${v.violations} frame, minClearance ${v.minClearance.toFixed(3)} ***`);
     }
   }
+  fs.writeFileSync(path.join(outDir, 'door-safety-angkot-report.json'), JSON.stringify(door, null, 1));
+  console.log(`doorSafety: ${door.frames} frame, pintu terbuka sambil jalan=${door.doorOpenMoving}, penumpang belum duduk sambil jalan=${door.boardingMoving}, violations=${door.violations}`);
   console.log(`occlusion: allPass=${occ.allPass} shot digeser=${JSON.stringify(occ.shotsAdjusted)}`);
   for (const s of occ.perShot) {
     console.log(`  seg${s.seg} ${s.t0}-${s.t1} ${s.name}: wajah/aksi maks ` +
@@ -180,7 +183,7 @@ async function probeReports(page) {
       (s.adjustment?.changed ? ` [digeser az ${s.adjustment.originalAzimuthDeg}->${s.adjustment.azimuthDeg}]` : ''));
     if (!s.pass) console.log('*** TERHALANG:', JSON.stringify(s.detail.filter((d) => !d.pass)), '***');
   }
-  return { bounce, collisionRaw, occ };
+  return { bounce, collisionRaw, occ, door };
 }
 
 export async function renderRange({ start, end, outDir, fps = FPS }) {
