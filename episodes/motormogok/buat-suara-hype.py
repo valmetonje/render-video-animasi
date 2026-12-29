@@ -13,7 +13,7 @@ SFX pelan di bawah dialog, loudnorm -14 LUFS true peak -1 dB.
 Timing tiap baris dipaskan ke lines.json agar sinkron caption/mulut.
 Output: out/audio-hype.wav + out/audio-hype.mp3 tepat 65,000 detik.
 """
-import json, subprocess, sys
+import json, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,10 +40,16 @@ def dur(p):
 for i, ln in enumerate(lines, 1):
     voice, rate, pitch, vol = SETTING[i]
     raw = SUARA / f"line{i}-raw.mp3"; fit = SUARA / f"line{i}.mp3"
-    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice,
-                    f"--rate={rate}", f"--pitch={pitch}", f"--volume={vol}",
-                    "--text", ln["text"], "--write-media", str(raw)],
-                   check=True)
+    for percobaan in range(6):
+        r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice,
+                        f"--rate={rate}", f"--pitch={pitch}", f"--volume={vol}",
+                        "--text", ln["text"], "--write-media", str(raw)])
+        if r.returncode == 0 and raw.exists() and raw.stat().st_size > 1000:
+            break
+        print(f"line{i} TTS gagal percobaan {percobaan+1}, ulang...")
+        time.sleep(8)
+    else:
+        raise SystemExit(f"line{i} TTS gagal 6 kali")
     d, target = dur(raw), float(ln["duration"])
     tempo = max(0.85, min(1.15, d / target))
     # atempo halus ke durasi target; apad+atrim jaga akhir kalimat utuh di slot
