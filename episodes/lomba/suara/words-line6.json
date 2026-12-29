@@ -1,0 +1,43 @@
+[
+ {
+  "text": "Tahun depan saya ikut jalan santai saja.",
+  "file": "/tmp/lxout/line1.mp3",
+  "words": [
+   {
+    "text": "Tahun",
+    "offset": 0.10025,
+    "duration": 0.408166
+   },
+   {
+    "text": "depan",
+    "offset": 0.508416,
+    "duration": 0.318875
+   },
+   {
+    "text": "saya",
+    "offset": 0.827291,
+    "duration": 0.357125
+   },
+   {
+    "text": "ikut",
+    "offset": 1.184458,
+    "duration": 0.344375
+   },
+   {
+    "text": "jalan",
+    "offset": 1.528833,
+    "duration": 0.331625
+   },
+   {
+    "text": "santai",
+    "offset": 1.860458,
+    "duration": 0.382666
+   },
+   {
+    "text": "saja",
+    "offset": 2.243125,
+    "duration": 0.727041
+   }
+  ]
+ }
+]
