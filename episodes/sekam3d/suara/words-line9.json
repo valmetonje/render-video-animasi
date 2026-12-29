@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Enak! Gurih dan tidak bau asap!",
+  "file": "episodes/sekam3d/suara/line9.mp3",
+  "words": [
+   {
+    "text": "Enak",
+    "offset": 0.1,
+    "duration": 0.544
+   },
+   {
+    "text": "Gurih",
+    "offset": 1.4158,
+    "duration": 0.544
+   },
+   {
+    "text": "dan",
+    "offset": 1.9597,
+    "duration": 0.2083
+   },
+   {
+    "text": "tidak",
+    "offset": 2.168,
+    "duration": 0.3009
+   },
+   {
+    "text": "bau",
+    "offset": 2.469,
+    "duration": 0.2315
+   },
+   {
+    "text": "asap",
+    "offset": 2.7005,
+    "duration": 0.4283
+   }
+  ]
+ }
+]
