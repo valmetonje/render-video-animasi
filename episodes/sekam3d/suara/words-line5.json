@@ -1,0 +1,33 @@
+[
+ {
+  "text": "Aduh asapnya! Masak apa ini?",
+  "file": "episodes/sekam3d/suara/line5.mp3",
+  "words": [
+   {
+    "text": "Aduh",
+    "offset": 0.1,
+    "duration": 0.4245
+   },
+   {
+    "text": "asapnya",
+    "offset": 0.5245,
+    "duration": 0.8255
+   },
+   {
+    "text": "Masak",
+    "offset": 2.1372,
+    "duration": 0.4481
+   },
+   {
+    "text": "apa",
+    "offset": 2.5854,
+    "duration": 0.3302
+   },
+   {
+    "text": "ini",
+    "offset": 2.9156,
+    "duration": 0.4717
+   }
+  ]
+ }
+]
