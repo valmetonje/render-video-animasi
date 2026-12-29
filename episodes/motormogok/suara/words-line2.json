@@ -1,0 +1,53 @@
+[
+ {
+  "text": "Lho Mas, kok motornya didorong? Emangnya kenapa di tanjakan?",
+  "file": "episodes/motormogok/suara/line2.mp3",
+  "words": [
+   {
+    "text": "Lho",
+    "offset": 0.1,
+    "duration": 0.2625
+   },
+   {
+    "text": "Mas",
+    "offset": 0.3625,
+    "duration": 0.475
+   },
+   {
+    "text": "kok",
+    "offset": 1.1625,
+    "duration": 0.225
+   },
+   {
+    "text": "motornya",
+    "offset": 1.3875,
+    "duration": 0.525
+   },
+   {
+    "text": "didorong",
+    "offset": 1.9125,
+    "duration": 0.7
+   },
+   {
+    "text": "Emangnya",
+    "offset": 3.45,
+    "duration": 0.5875
+   },
+   {
+    "text": "kenapa",
+    "offset": 4.0375,
+    "duration": 0.625
+   },
+   {
+    "text": "di",
+    "offset": 4.6625,
+    "duration": 0.1375
+   },
+   {
+    "text": "tanjakan",
+    "offset": 4.8,
+    "duration": 0.7875
+   }
+  ]
+ }
+]
