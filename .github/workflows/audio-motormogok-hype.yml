@@ -1,0 +1,40 @@
+name: Audio Motor Mogok — Suara Hype Full
+
+# Suara hype full (cowok energik gaya YouTuber generik, cewek hype lembut),
+# mixing kering tanpa echo, musik nol, loudnorm -14 LUFS TP -1 dB.
+# Hanya audio; gambar tidak dirender ulang.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audio:
+    name: Buat suara hype Motor Mogok
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install edge-tts + ffmpeg
+        run: |
+          pip install --quiet edge-tts
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Buat suara hype + mix 65 detik
+        run: python3 episodes/motormogok/buat-suara-hype.py
+      - name: Verifikasi loudness
+        run: |
+          ffmpeg -i out/audio-hype.wav -af loudnorm=print_format=json -f null - 2>&1 | tail -15
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/audio-hype.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-hype-motormogok
+          path: |
+            out/audio-hype.wav
+            out/audio-hype.mp3
+          if-no-files-found: error
+          retention-days: 7
