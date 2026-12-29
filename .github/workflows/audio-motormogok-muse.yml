@@ -1,0 +1,40 @@
+name: Audio Motor Mogok — Suara Muse Mux GitHub
+
+# File audio mesin suara Muse dikirim ke repo (mesinnya layanan internal,
+# tidak pindah). Di sini: mix -14 LUFS TP -1 + mux ke video, gambar copy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mux:
+    name: Mix suara Muse + mux Motor Mogok
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Mix dialog suara Muse 65 detik
+        run: python3 episodes/motormogok/buat-audio-muse.py
+      - name: Ambil video Motor Mogok (gambar saja dipakai)
+        run: |
+          curl -L --fail -o video-asal.mp4 "https://muse.ai/files/1418598654681278/1197346416102461/ayrzhaojfj27wkclucccrfct/motor-mogok-tanjakan-suara-hype-65s-720x1280.mp4"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 video-asal.mp4
+      - name: Mux video copy + audio Muse
+        run: |
+          ffmpeg -y -v error -i video-asal.mp4 -i out/audio-muse.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 \
+            -t 65 -movflags +faststart out/motor-mogok-tanjakan-suara-muse-65s-720x1280.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/motor-mogok-tanjakan-suara-muse-65s-720x1280.mp4
+          ffmpeg -i out/audio-muse.wav -af loudnorm=print_format=json -f null - 2>&1 | tail -15
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motor-mogok-suara-muse
+          path: |
+            out/motor-mogok-tanjakan-suara-muse-65s-720x1280.mp4
+            out/audio-muse.mp3
+          if-no-files-found: error
+          retention-days: 7
