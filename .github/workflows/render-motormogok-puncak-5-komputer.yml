@@ -1,0 +1,107 @@
+name: Render Motor Mogok Puncak Like — 5 Komputer Paralel
+
+# Adegan tambahan 65-80 detik (450 frame) motor/karakter/tanjakan sama:
+# naik ke puncak gunung, kampung rumah banyak, like besar + subscribe.
+# 5 komputer x 90 frame, gabung dengan video 65 detik + suara Muse 80 detik.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Komputer ${{ matrix.shard }} (frame tambahan ${{ matrix.shard }}x90)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependensi
+        working-directory: episodes/motormogok
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium Playwright
+        working-directory: episodes/motormogok
+        run: npx playwright install --with-deps chromium
+      - name: Pastikan ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Build episode
+        working-directory: episodes/motormogok
+        run: npm run build
+      - name: Render 90 frame tambahan jalur ini
+        working-directory: episodes/motormogok
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          START=$((1950 + SHARD * 90))
+          END=$((START + 90))
+          echo "Shard $SHARD frame $START-$((END-1))"
+          node render-range.mjs --range=$START,$END
+          JUMLAH=$(ls out/frames/frame-*.jpg | wc -l)
+          echo "Frame: $JUMLAH"; test "$JUMLAH" -eq 90
+      - name: Encode segmen tambahan
+        working-directory: episodes/motormogok
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          START=$((1950 + SHARD * 90))
+          ffmpeg -y -v error -framerate 30 -start_number "$START" \
+            -i out/frames/frame-%05d.jpg -frames:v 90 \
+            -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p \
+            -r 30 -g 30 -video_track_timescale 30000 "puncak-$SHARD.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "puncak-$SHARD.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: puncak-${{ matrix.shard }}
+          path: episodes/motormogok/puncak-${{ matrix.shard }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  gabung:
+    name: Gabung 65 + 15 detik + suara Muse 80 detik
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: puncak-*
+          path: segmen
+          merge-multiple: true
+      - name: Pastikan ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Ambil video asal 65 detik + concat puncak
+        run: |
+          curl -L --fail -o video-asal.mp4 "https://muse.ai/files/1418598654681278/1197346416102461/ayrzhaojfj27wkclucccrfct/motor-mogok-tanjakan-suara-hype-65s-720x1280.mp4"
+          mkdir -p out
+          ffmpeg -y -v error -i video-asal.mp4 -map 0:v:0 -c:v copy -t 65 out/video-65.mp4
+          for i in 0 1 2 3 4; do echo "file '$PWD/segmen/puncak-$i.mp4'" >> daftar.txt; done
+          ffmpeg -y -v error -f concat -safe 0 -i daftar.txt -c copy out/video-puncak.mp4
+          printf "file '%s/out/video-65.mp4'\nfile '%s/out/video-puncak.mp4'\n" "$PWD" "$PWD" > daftar-full.txt
+          ffmpeg -y -v error -f concat -safe 0 -i daftar-full.txt -c copy out/video-80.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -show_entries format=duration -of default=noprint_wrappers=1 out/video-80.mp4
+      - name: Mix suara Muse 80 detik -14 LUFS
+        run: python3 episodes/motormogok/buat-audio-muse.py
+      - name: Mux final 80 detik
+        run: |
+          ffmpeg -y -v error -i out/video-80.mp4 -i out/audio-muse.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+            -t 80 -movflags +faststart out/motor-mogok-puncak-like-80s-720x1280.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 out/motor-mogok-puncak-like-80s-720x1280.mp4
+          ffmpeg -i out/audio-muse.wav -af loudnorm=print_format=json -f null - 2>&1 | tail -14
+          ls -lh out/motor-mogok-puncak-like-80s-720x1280.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motor-mogok-puncak-like
+          path: |
+            out/motor-mogok-puncak-like-80s-720x1280.mp4
+            out/audio-muse.mp3
+          if-no-files-found: error
+          retention-days: 7
