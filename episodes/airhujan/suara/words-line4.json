@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Lho, kok airnya jadi jernih begini?",
+  "file": "episodes/airhujan/suara/line4.mp3",
+  "words": [
+   {
+    "text": "Lho",
+    "offset": 0.1,
+    "duration": 0.465666
+   },
+   {
+    "text": "kok",
+    "offset": 0.908833,
+    "duration": 0.208333
+   },
+   {
+    "text": "airnya",
+    "offset": 1.117166,
+    "duration": 0.477916
+   },
+   {
+    "text": "jadi",
+    "offset": 1.595083,
+    "duration": 0.294125
+   },
+   {
+    "text": "jernih",
+    "offset": 1.889208,
+    "duration": 0.428916
+   },
+   {
+    "text": "begini",
+    "offset": 2.318125,
+    "duration": 0.625
+   }
+  ]
+ }
+]
