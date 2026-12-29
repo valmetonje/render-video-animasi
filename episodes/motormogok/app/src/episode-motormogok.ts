@@ -24,7 +24,7 @@ import { drawCaption, drawOverlay, CaptionWord } from "./three/overlay";
 import { box, canvasTex, clamp, cyl, glow, lerp, mat, mesh, rnd, sky, smooth, sph, texMat, tube } from "./three/util";
 
 const FPS = 30;
-export const DURATION = 65;
+export const DURATION = 80; // 65 asli + 15 adegan tambahan puncak gunung like/subscribe
 const W = 720, HGT = 1280;
 const ssParam = parseFloat(new URLSearchParams(location.search).get("ss") || "1.25");
 const SS = clamp(isNaN(ssParam) ? 1.25 : ssParam, 1, 1.5);
@@ -227,6 +227,54 @@ function hut(x: number, z: number, wall: string, s = 1) {
 }
 hut(10.2, -6.8, "#e9dab9", 1.12);
 hut(-9.2, -7.4, "#dcc7a4", 1.0);
+// kampung rumah banyak di lereng menuju puncak (adegan tambahan 65-80)
+const hutCols = ["#e9dab9", "#f0d8c8", "#d8e4c8", "#f2e4b8", "#e4d0e8", "#cfe0ea"];
+[[6.5,-10.5,0.9],[9.5,-11.5,1.0],[12.5,-10,0.95],[15.5,-11.8,1.05],[18.5,-10.2,0.9],
+ [7.5,-14.5,1.1],[11,-15,1.15],[14.5,-14.2,1.0],[17.5,-15.2,1.1],[20.5,-13.5,1.0],
+ [8,9.5,0.9],[11.5,10.5,1.0],[15,9.8,0.95],[18.5,11,1.05],[13,13.5,1.1],[17,14,1.0]
+].forEach(([x,z,sc],i)=>hut(x,z,hutCols[i%hutCols.length],sc));
+// puncak gunung besar + salju + bendera merah putih kecil di ujung tanjakan
+{
+  const peak = mesh(new THREE.ConeGeometry(13,17,7), mat("#5d8266",1), 30, 2.2, -24, scene);
+  peak.castShadow=false;
+  const snow = mesh(new THREE.ConeGeometry(4.6,6,7), mat("#f4f8fa",0.9), 30, 7.7, -24, scene);
+  snow.castShadow=false;
+  const peak2 = mesh(new THREE.ConeGeometry(10,13,7), mat("#6f945f",1), 16, 0.5, -34, scene);
+  peak2.castShadow=false;
+}
+// lambang LIKE besar + tombol SUBSCRIBE 3D (muncul adegan tambahan)
+const likeGroup = new THREE.Group();
+scene.add(likeGroup);
+{
+  const disc = cyl(1.05,1.05,0.16, mat("#2470d8",0.35,"#1a56b8",0.35), 0,0,0, likeGroup, 36);
+  disc.rotation.x = Math.PI/2;
+  const ring = mesh(new THREE.TorusGeometry(1.05,0.07,10,40), mat("#ffffff",0.4), 0,0,0.09, likeGroup);
+  ring.castShadow=false;
+  // jempol putih: telapak + ibu jari naik + manset
+  const white = mat("#ffffff",0.45);
+  const palm = box(0.62,0.72,0.2, white, 0.08,-0.18,0.14, likeGroup); palm.rotation.z=-0.08;
+  const thumb = cyl(0.16,0.19,0.78, white, -0.12,0.42,0.14, likeGroup, 14); thumb.rotation.z=0.22;
+  sph(0.17, white, -0.2,0.78,0.14, likeGroup, 14);
+  for(let i=0;i<3;i++){ const f=box(0.52,0.13,0.2,white,0.16,0.02-i*0.2,0.16,likeGroup); f.rotation.z=-0.05; }
+  box(0.34,0.8,0.22, mat("#174a8a",0.5), -0.52,-0.28,0.14, likeGroup);
+  // hati kecil melayang
+  [[-1.25,0.75],[1.3,0.95],[1.15,-0.85]].forEach(([hx,hy])=>{
+    const heart = new THREE.Group(); heart.position.set(hx,hy,0.1); likeGroup.add(heart);
+    sph(0.17, mat("#e84a6a",0.4,"#c22a4a",0.4), -0.12,0.1,0, heart, 12);
+    sph(0.17, mat("#e84a6a",0.4,"#c22a4a",0.4), 0.12,0.1,0, heart, 12);
+    const tip = mesh(new THREE.ConeGeometry(0.24,0.42,4), mat("#e84a6a",0.4,"#c22a4a",0.4), 0,-0.16,0, heart);
+    tip.rotation.x=Math.PI; tip.rotation.y=Math.PI/4;
+  });
+  // tombol SUBSCRIBE merah di bawah like
+  const subTex = canvasTex(512,128,(c)=>{
+    c.fillStyle="#d8232a"; c.beginPath(); c.roundRect(4,4,504,120,60); c.fill();
+    c.fillStyle="#ffffff"; c.font="bold 58px Arial"; c.textAlign="center"; c.textBaseline="middle";
+    c.fillText("SUBSCRIBE",256,68);
+  });
+  const sub = box(2.3,0.58,0.14, texMat(subTex,0.45), 0,-1.55,0.05, likeGroup);
+  sub.castShadow=false;
+  likeGroup.visible=false;
+}
 // awan 3D
 const clouds: THREE.Group[] = [];
 for (let i = 0; i < 5; i++) {
@@ -445,6 +493,9 @@ const DL_LINES: LineDef[] = [
   { speaker: "cewek", t0: 32, t1: 38.3, text: "Tenang, tambal dulu pakai sabun batangan. Nanti isi bensin botolan!" },
   { speaker: "cowok", t0: 42, t1: 48.825, text: "Sudah saya isi bensin botolan... Nah, hidup lagi motornya! Makasih, Bu!" },
   { speaker: "cewek", t0: 54, t1: 60.275, text: "Hati-hati Mas, jangan ngebut! Sapinya saja sampai geleng-geleng kepala!" },
+  { speaker: "cowok", t0: 65.7, t1: 69.566, text: "Nah, hidup! Langsung naik ke puncak gunung, tanjakannya kuat!" },
+  { speaker: "cewek", t0: 70.2, t1: 75.467, text: "Yang suka, pencet like dan subscribe ya! Biar motornya makin kuat naik!" },
+  { speaker: "cowok", t0: 75.8, t1: 78.777, text: "Like kalian bikin tanjakan terasa ringan! Sampai jumpa!" },
 ];
 interface CaptionChunk { t0: number; t1: number; text: string; label?: string; words?: CaptionWord[] }
 interface MouthTrack { speaker: string; t0: number; env: number[] }
@@ -476,7 +527,7 @@ function mouthOpen(speaker: string, t: number): number {
 }
 
 // ---------- adegan 13 x 5 detik ----------
-const CUTS = Array.from({ length: 14 }, (_, i) => i * 5);
+const CUTS = Array.from({ length: 17 }, (_, i) => i * 5);
 const SCENE_NAMES = [
   "1 HOOK motor meluncur mundur sapi kaget", "2 berhenti mogok turun cek",
   "3 starter gagal ditendang", "4 dorong pegang stang kaki melangkah",
@@ -485,9 +536,12 @@ const SCENE_NAMES = [
   "9 tambal sabun busa", "10 isi bensin botol corong",
   "11 starter hidup lampu menyala", "12 naik motor jalan orbit 360",
   "13 ending sapi mengintip lucu",
+  "14 motor hidup langsung naik tanjakan kuat boncengan",
+  "15 orbit 360 naik kampung rumah banyak like besar muncul",
+  "16 puncak gunung like subscribe sapi melambai",
 ];
 function sceneIndex(t: number) {
-  return Math.min(12, Math.floor(t / 5));
+  return Math.min(15, Math.floor(t / 5));
 }
 // posisi motor per waktu (x sepanjang tanjakan, z selalu 0)
 function motorX(t: number): number {
@@ -504,10 +558,13 @@ function motorX(t: number): number {
     case 5: return lerp(0.85, 2.05, smooth(lt / 5));
     case 6: case 7: case 8: case 9: case 10: return 2.05;
     case 11: { const k = lt / 5; return lerp(2.05, 5.45, k * k * 0.35 + k * 0.65); }
-    default: return 5.6;
+    case 12: return lerp(5.45, 5.6, smooth(lt / 5));
+    case 13: { const k = lt / 5; return lerp(5.6, 8.6, k * k * 0.3 + k * 0.7); }
+    case 14: return lerp(8.6, 11.6, lt / 5);
+    default: return lerp(11.6, 12.6, smooth(lt / 4));
   }
 }
-const motorSpeed = (t: number) => (motorX(Math.min(64.99, t + 0.05)) - motorX(Math.max(0, t - 0.05))) / 0.1;
+const motorSpeed = (t: number) => (motorX(Math.min(79.99, t + 0.05)) - motorX(Math.max(0, t - 0.05))) / 0.1;
 
 let skipRender = false;
 const footprints: { name: string; x: number; z: number; r: number }[] = [];
@@ -583,7 +640,7 @@ function applyTime(t: number) {
   const mx = motorX(t);
   const mh = hAt(mx);
   const speed = motorSpeed(t);
-  const engineOn = si === 11 || si === 12 || (si === 10 && lt > 2.2);
+  const engineOn = si >= 11 || (si === 10 && lt > 2.2);
   const starterKick = si === 2 || si === 10;
 
   clouds.forEach((c, i) => { c.position.x = -14 + i * 7.5 + Math.sin(t * 0.05 + i * 2) * 1.6; });
@@ -608,7 +665,7 @@ function applyTime(t: number) {
   const leaking = (si === 7) || (si === 8 && lt < 3.4);
   drips.forEach((d) => (d.visible = leaking));
   puddle.visible = si >= 7 && si <= 10;
-  sparkles.visible = si === 10 || si === 12;
+  sparkles.visible = si === 10 || si === 12 || si >= 14;
 
   // titik bocor dunia (ikut motor miring lereng)
   const leakW = new THREE.Vector3();
@@ -661,7 +718,7 @@ function applyTime(t: number) {
 
   // asap knalpot: hook batuk, starter gagal, hidup, jalan
   const smokeRate = si === 0 ? 0.75 : si === 1 ? 0.35 * (1 - q) : si === 2 ? Math.max(0, Math.sin(lt * 4.2)) * 0.95
-    : si === 10 && lt > 2.2 ? 0.9 : si === 11 ? 0.45 : si === 12 ? 0.3 : 0;
+    : si === 10 && lt > 2.2 ? 0.9 : si === 11 || si === 13 || si === 14 ? 0.5 : si === 12 || si === 15 ? 0.3 : 0;
   smoke.forEach((s, i) => {
     const life = frac(t * 0.85 + i / smoke.length);
     const on = smokeRate > 0.04 && i / smoke.length < smokeRate;
@@ -678,7 +735,7 @@ function applyTime(t: number) {
     m.opacity = 0.42 * (1 - life) * Math.min(1, smokeRate + 0.25);
   });
   // debu kaki/roda: hook menahan, dorong, jalan
-  const dustRate = si === 0 && lt > 1.2 ? 0.95 : si === 3 || si === 4 || si === 5 ? 0.55 : si === 11 ? 0.6 : 0;
+  const dustRate = si === 0 && lt > 1.2 ? 0.95 : si === 3 || si === 4 || si === 5 ? 0.55 : si === 11 || si === 13 || si === 14 ? 0.65 : 0;
   dust.forEach((s, i) => {
     const life = frac(t * 1.25 + i / dust.length);
     const m = s.material as THREE.MeshStandardMaterial;
@@ -703,7 +760,7 @@ function applyTime(t: number) {
   }
 
   // sapi: kaget minggir (hook), mengintip gerbang, ending mengintip
-  cow.root.visible = si === 0 || si === 1 || si === 12;
+  cow.root.visible = si === 0 || si === 1 || si >= 12;
   calf.root.visible = si === 12;
   if (si === 0) {
     const jump = smooth((lt - 1.55) / 0.75);           // kaget saat motor mendekat mundur
@@ -717,6 +774,14 @@ function applyTime(t: number) {
     cow.root.position.set(-3.55, hAt(-3.55), -4.1);
     cow.root.rotation.y = 0.75; // mengintip dari gerbang kandang
     footprints.push({ name: "sapi", x: -3.55, z: -4.1, r: 0.8 });
+  } else if (si >= 13) { // sapi sama ikut di tepi tanjakan, melambai di puncak
+    const wave = si === 15 ? Math.abs(Math.sin(t * 6)) * 0.16 : 0;
+    cow.update(t, 0.1, si === 15 ? 1 : 0);
+    cow.root.position.set(si === 15 ? 14.3 : mx + 2.6, hAt(si === 15 ? 14.3 : mx + 2.6) + wave, 3.1);
+    cow.root.rotation.y = -0.85 + Math.sin(t * 6) * (si === 15 ? 0.14 : 0.03);
+    calf.root.visible = si === 15;
+    if (si === 15) { calf.update(t + 2, 0.2, 1); calf.root.position.set(15.4, hAt(15.4) + Math.abs(Math.sin(t*6+1))*0.1, 3.8); calf.root.rotation.y = -0.8; }
+    footprints.push({ name: "sapi", x: cow.root.position.x, z: 3.1, r: 0.8 });
   } else if (si === 12) {
     const peek = smooth(lt / 1.6);
     cow.update(t, 0.06, 0);
@@ -726,6 +791,17 @@ function applyTime(t: number) {
     calf.root.position.set(8.3, hAt(8.3), 3.4);
     calf.root.rotation.y = -0.8;
     footprints.push({ name: "sapi", x: cow.root.position.x, z: 2.8, r: 0.8 });
+  }
+
+  // lambang like besar: pop muncul 70dtk, melayang berputar di samping motor
+  likeGroup.visible = si >= 14;
+  if (likeGroup.visible) {
+    const pop = si === 14 ? smooth(lt / 1.1) : 1;
+    const bounce = 1 + Math.sin(Math.min(1, pop) * Math.PI) * 0.35;
+    likeGroup.scale.setScalar(Math.max(0.01, pop * bounce) * (si === 15 ? 1.25 : 1.0));
+    likeGroup.position.set(mx + (si === 15 ? 0.4 : 1.9), mh + 3.6 + Math.sin(t * 2.6) * 0.16, si === 15 ? -1.6 : -0.6);
+    likeGroup.rotation.y = Math.sin(t * 1.9) * 0.38;
+    likeGroup.rotation.z = Math.sin(t * 2.3) * 0.07;
   }
 
   // ---- panggung per adegan ----
@@ -803,6 +879,19 @@ function applyTime(t: number) {
     poseRiding(boy, t, mx, { face: "happy", lean: 0.18, bob: Math.abs(Math.sin(t * 10)) * 0.03, headY: Math.sin(t * 1.8) * 0.22 });
     put(girl, "girl", 2.0, 1.85, -Math.PI / 2 + 0.4);
     pose(girl, t, { face: "happy", armRX: -2.45 + Math.sin(t * 8) * 0.32, armRZ: -0.35, bob: Math.abs(Math.sin(t * 6)) * 0.05 });
+  } else if (si === 13 || si === 14) { // motor sama langsung naik kuat, cewek bonceng duduk pas pegang rak
+    poseRiding(boy, t, mx, { face: "happy", lean: 0.24, bob: Math.abs(Math.sin(t * 10)) * 0.035, headY: Math.sin(t * 1.8) * 0.2 });
+    put(girl, "girl", mx - 1.02, 0, Math.PI / 2, hAt(mx) + 0.24);
+    pose(girl, t, { face: "happy", lean: 0.2, bob: Math.abs(Math.sin(t * 10 + 0.6)) * 0.03,
+      armLX: -0.55, armLZ: 0.5, armRX: -2.5 + Math.sin(t * 7.5) * 0.3, armRZ: -0.45,
+      legLX: -0.58, legRX: -0.58, legLZ: 0.18, legRZ: -0.18, headY: 0.3 });
+  } else if (si === 15) { // puncak: berhenti, dua-duanya melambai ke like besar
+    poseRiding(boy, t, mx, { face: "happy", lean: 0.08, headY: 0.2 });
+    boy.arms[1].rotation.set(-2.5, 0, -0.45 + Math.sin(t * 7.5) * 0.32);
+    put(girl, "girl", mx - 1.02, 0, Math.PI / 2, hAt(mx) + 0.24);
+    pose(girl, t, { face: "happy", lean: 0.1, bob: Math.abs(Math.sin(t * 6.5)) * 0.05,
+      armLX: 2.45 + Math.sin(t * 7.5 + 1) * 0.32, armLZ: 0.4, armRX: -0.55, armRZ: -0.5,
+      legLX: -0.58, legRX: -0.58, legLZ: 0.18, legRZ: -0.18, headY: 0.25 });
   } else { // ending: boy di jok melambai, cewek melambai, sapi mengintip
     poseRiding(boy, t, mx, { face: "happy", lean: 0.06, headY: 0.25 });
     boy.arms[1].rotation.set(-2.5, 0, -0.45 + Math.sin(t * 7.5) * 0.3);
@@ -827,6 +916,17 @@ function applyTime(t: number) {
     camera.position.set(mx + Math.sin(az) * dist, mh + height, Math.cos(az) * dist);
     look.set(mx - 0.2, mh + 1.15, 0);
     roll = Math.sin(clamp(lt / 3) * Math.PI) * 0.09; // miring tegang sesaat
+  } else if (si === 14) { // orbit 360 atas ke bawah saat naik, kampung + like terlihat
+    const az = 0.9 + q * Math.PI * 2;
+    camera.position.set(mx + Math.sin(az) * 7.4, mh + lerp(5.6, 2.3, smooth(q)), Math.cos(az) * 7.4);
+    look.set(mx + 0.4, mh + 1.7, 0);
+  } else if (si === 13) { // tracking samping tanjakan kuat
+    camera.position.set(mx + 2.4, mh + 2.5, 7.6);
+    look.set(mx - 0.2, mh + 1.35, 0);
+  } else if (si === 15) { // puncak: lebar kampung rumah banyak + like besar
+    const k = smooth(q);
+    camera.position.set(mx + lerp(1.5, 0.2, k), mh + lerp(3.2, 2.6, k), lerp(10.5, 9.4, k));
+    look.set(mx + 0.3, mh + 1.9, -0.5);
   } else if (si === 4 || si === 11) { // orbit 360 penuh mengelilingi aksi
     const a0 = si === 4 ? 0.5 : 0.9;
     const az = a0 + q * Math.PI * 2;
@@ -883,7 +983,7 @@ function collisionSweep() {
       for (let j = i + 1; j < items.length; j++) {
         const a = items[i], b = items[j];
         // kontak disengaja: pengendara duduk/straddle di motor
-        if (((a.name === "boy" && b.name === "motor") || (a.name === "motor" && b.name === "boy")) && (si === 0 || si === 2 || si === 10 || si === 11 || si === 12)) continue;
+        if (((a.name === "boy" && b.name === "motor") || (a.name === "motor" && b.name === "boy")) && (si === 0 || si === 2 || si >= 10)) continue;
         const d = Math.hypot(a.x - b.x, a.z - b.z) - a.r - b.r;
         const key = `${a.name} vs ${b.name}`;
         byLabel[key] ??= { violations: 0, minClearance: 99 };
