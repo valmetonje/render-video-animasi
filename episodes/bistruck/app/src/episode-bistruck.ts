@@ -187,7 +187,7 @@ function applyTime(t:number){
   else if(si===3){ camera.position.set(bx-0.5,3.8,16.5); look.set(bx,2.0,-1.2); }
   else if(si===4){ const k=smooth(q); camera.position.set(lerp(7,-5,k),lerp(11,4.2,k),lerp(15,14,k)); look.set(lerp(2,-2,k),1.9,0); }
   else { camera.position.set(-1.2,4.0,17.5); look.set(-1.5,2.0,0); }
-  camera.up.set(0,1,0); camera.lookAt(look); camera.fov=40; camera.updateProjectionMatrix();
+  camera.up.set(0,1,0); camera.lookAt(look); camera.fov=54; camera.updateProjectionMatrix();
   if(!skipRender) renderer.render(scene,camera);
 }
 (window as any).__duration=DURATION;
