@@ -1,0 +1,48 @@
+[
+ {
+  "text": "Sapinya saja minum. Besok saya ikut pasang talang!",
+  "file": "episodes/airhujan/suara/line6.mp3",
+  "words": [
+   {
+    "text": "Sapinya",
+    "offset": 0.1,
+    "duration": 0.735291
+   },
+   {
+    "text": "saja",
+    "offset": 0.835291,
+    "duration": 0.477958
+   },
+   {
+    "text": "minum",
+    "offset": 1.31325,
+    "duration": 0.61275
+   },
+   {
+    "text": "Besok",
+    "offset": 2.746083,
+    "duration": 0.465666
+   },
+   {
+    "text": "saya",
+    "offset": 3.21175,
+    "duration": 0.343125
+   },
+   {
+    "text": "ikut",
+    "offset": 3.554916,
+    "duration": 0.367625
+   },
+   {
+    "text": "pasang",
+    "offset": 3.922541,
+    "duration": 0.367666
+   },
+   {
+    "text": "talang",
+    "offset": 4.290208,
+    "duration": 0.58825
+   }
+  ]
+ }
+]
