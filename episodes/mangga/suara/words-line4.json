@@ -1,0 +1,53 @@
+[
+ {
+  "text": "Jejak ini bukan punya saya. Ini punya orang lain!",
+  "file": "episodes/mangga/suara/line4.mp3",
+  "words": [
+   {
+    "text": "Jejak",
+    "offset": 0.1,
+    "duration": 0.428916
+   },
+   {
+    "text": "ini",
+    "offset": 0.528916,
+    "duration": 0.367666
+   },
+   {
+    "text": "bukan",
+    "offset": 0.896583,
+    "duration": 0.441166
+   },
+   {
+    "text": "punya",
+    "offset": 1.33775,
+    "duration": 0.318625
+   },
+   {
+    "text": "saya",
+    "offset": 1.656375,
+    "duration": 0.563708
+   },
+   {
+    "text": "Ini",
+    "offset": 3.040208,
+    "duration": 0.330875
+   },
+   {
+    "text": "punya",
+    "offset": 3.371083,
+    "duration": 0.355375
+   },
+   {
+    "text": "orang",
+    "offset": 3.726458,
+    "duration": 0.367666
+   },
+   {
+    "text": "lain",
+    "offset": 4.094125,
+    "duration": 0.576
+   }
+  ]
+ }
+]
