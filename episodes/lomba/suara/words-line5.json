@@ -1,0 +1,48 @@
+[
+ {
+  "text": "Pelan tapi pasti. Kita kalah sama yang santai.",
+  "file": "/tmp/lxout/line1.mp3",
+  "words": [
+   {
+    "text": "Pelan",
+    "offset": 0.1,
+    "duration": 0.416666
+   },
+   {
+    "text": "tapi",
+    "offset": 0.516666,
+    "duration": 0.377625
+   },
+   {
+    "text": "pasti",
+    "offset": 0.894291,
+    "duration": 0.703125
+   },
+   {
+    "text": "Kita",
+    "offset": 2.471875,
+    "duration": 0.377625
+   },
+   {
+    "text": "kalah",
+    "offset": 2.8495,
+    "duration": 0.351541
+   },
+   {
+    "text": "sama",
+    "offset": 3.201041,
+    "duration": 0.429708
+   },
+   {
+    "text": "yang",
+    "offset": 3.63075,
+    "duration": 0.234375
+   },
+   {
+    "text": "santai",
+    "offset": 3.865125,
+    "duration": 0.703125
+   }
+  ]
+ }
+]
