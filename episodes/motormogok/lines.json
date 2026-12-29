@@ -1,0 +1,62 @@
+[
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 2.0,
+  "end": 8.338,
+  "duration": 6.338,
+  "text": "Aduh, aduh! Motornya mundur di tanjakan! Tolong, remnya mana?!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 12.0,
+  "end": 17.587,
+  "duration": 5.587,
+  "text": "Lho Mas, kok motornya didorong? Emangnya kenapa di tanjakan?",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 22.0,
+  "end": 26.95,
+  "duration": 4.95,
+  "text": "Bensinnya habis, Bu! Tangkinya bocor, netes terus dari tadi!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 32.0,
+  "end": 38.3,
+  "duration": 6.3,
+  "text": "Tenang, tambal dulu pakai sabun batangan. Nanti isi bensin botolan!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz"
+ },
+ {
+  "speaker": "cowok",
+  "who": "cowok",
+  "start": 42.0,
+  "end": 48.825,
+  "duration": 6.825,
+  "text": "Sudah saya isi bensin botolan... Nah, hidup lagi motornya! Makasih, Bu!",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "-3Hz"
+ },
+ {
+  "speaker": "cewek",
+  "who": "cewek",
+  "start": 54.0,
+  "end": 60.275,
+  "duration": 6.275,
+  "text": "Hati-hati Mas, jangan ngebut! Sapinya saja sampai geleng-geleng kepala!",
+  "voice": "id-ID-GadisNeural",
+  "pitch": "+2Hz"
+ }
+]
