@@ -1,0 +1,63 @@
+[
+ {
+  "text": "Sudah saya isi bensin botolan... Nah, hidup lagi motornya! Makasih, Bu!",
+  "file": "episodes/motormogok/suara/line5.mp3",
+  "words": [
+   {
+    "text": "Sudah",
+    "offset": 0.1,
+    "duration": 0.3125
+   },
+   {
+    "text": "saya",
+    "offset": 0.4125,
+    "duration": 0.25
+   },
+   {
+    "text": "isi",
+    "offset": 0.6625,
+    "duration": 0.2
+   },
+   {
+    "text": "bensin",
+    "offset": 0.8625,
+    "duration": 0.325
+   },
+   {
+    "text": "botolan",
+    "offset": 1.1875,
+    "duration": 0.6375
+   },
+   {
+    "text": "Nah",
+    "offset": 2.6625,
+    "duration": 0.525
+   },
+   {
+    "text": "hidup",
+    "offset": 3.4125,
+    "duration": 0.3
+   },
+   {
+    "text": "lagi",
+    "offset": 3.7125,
+    "duration": 0.2
+   },
+   {
+    "text": "motornya",
+    "offset": 3.9125,
+    "duration": 0.6375
+   },
+   {
+    "text": "Makasih",
+    "offset": 5.3875,
+    "duration": 0.7875
+   },
+   {
+    "text": "Bu",
+    "offset": 6.375,
+    "duration": 0.45
+   }
+  ]
+ }
+]
