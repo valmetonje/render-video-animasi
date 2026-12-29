@@ -1,0 +1,86 @@
+[
+ {
+  "speaker": "kakek",
+  "label": "KAKEK",
+  "start": 1.2,
+  "windowEnd": 7.3,
+  "text": "Tukang! Atap baru kok bocor deras begini? Saya tidak mau bayar sisanya!",
+  "voice": "ms-MY-OsmanNeural",
+  "pitch": "-6Hz",
+  "rate": "+6%",
+  "end": 6.99,
+  "duration": 5.79
+ },
+ {
+  "speaker": "tukang",
+  "label": "TUKANG",
+  "start": 7.6,
+  "windowEnd": 12.4,
+  "text": "Kek, sengnya baru semua. Izinkan saya naik dan periksa dulu.",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "+3Hz",
+  "rate": "+2%",
+  "end": 12.135,
+  "duration": 4.535
+ },
+ {
+  "speaker": "kakek",
+  "label": "KAKEK",
+  "start": 13.4,
+  "windowEnd": 18.2,
+  "text": "Airnya sampai membasahi kasur! Tetangga bilang kamu asal pasang.",
+  "voice": "ms-MY-OsmanNeural",
+  "pitch": "-6Hz",
+  "rate": "+6%",
+  "end": 17.893,
+  "duration": 4.493
+ },
+ {
+  "speaker": "tukang",
+  "label": "TUKANG",
+  "start": 31.4,
+  "windowEnd": 37.3,
+  "text": "Lihat, Kek, sengnya utuh. Talangnya penuh daun dan ranting menekan sambungan.",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "+3Hz",
+  "rate": "+2%",
+  "end": 37.05,
+  "duration": 5.65
+ },
+ {
+  "speaker": "kakek",
+  "label": "KAKEK",
+  "start": 38.3,
+  "windowEnd": 42,
+  "text": "Jadi airnya meluap masuk dari talang, bukan dari atap?",
+  "voice": "ms-MY-OsmanNeural",
+  "pitch": "-6Hz",
+  "rate": "+4%",
+  "end": 41.775,
+  "duration": 3.475
+ },
+ {
+  "speaker": "tukang",
+  "label": "TUKANG",
+  "start": 42.2,
+  "windowEnd": 47,
+  "text": "Betul. Kita bersihkan talangnya, lalu kita tes pakai air.",
+  "voice": "id-ID-ArdiNeural",
+  "pitch": "+3Hz",
+  "rate": "+2%",
+  "end": 46.734,
+  "duration": 4.534
+ },
+ {
+  "speaker": "kakek",
+  "label": "KAKEK",
+  "start": 57.4,
+  "windowEnd": 63,
+  "text": "Maaf ya, saya keburu menuduh. Ini upahmu, sekalian buat kopi.",
+  "voice": "ms-MY-OsmanNeural",
+  "pitch": "-6Hz",
+  "rate": "+2%",
+  "end": 62.706,
+  "duration": 5.306
+ }
+]
